@@ -65,6 +65,11 @@ dialog{max-height:90dvh;overflow:auto;overscroll-behavior:contain}
 .secret{display:flow-root}.secret .portrait,.secret .back{float:left;width:26%;margin:0 12px 0 0}
 .secret .go,.secret .gap{width:62%}
 }
+dialog[open]:has(.roster){position:fixed;inset:auto 0;top:var(--rosterTop,50dvh);transform:translateY(-50%);margin:0 auto;max-height:var(--rosterHeight,90dvh);display:flex;flex-direction:column;overflow:hidden;padding:0;border-radius:10px}
+.rosterHead{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid #ad9c7d;gap:8px}
+.rosterHead h2{font-size:21px;margin:0}.rosterHead button{width:auto;margin:0;padding:8px 16px;font-size:16px;box-shadow:none}
+.roster{overflow-y:auto;min-height:0;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch;padding:8px 14px 14px;scroll-padding-block:8px}
+.roster p{font-size:13px;margin:0 0 8px}.roster label{display:flex;align-items:center;gap:8px;padding:4px 0}.roster label b{width:34px;flex:none;text-align:center}.roster input{font-size:16px;padding:10px;touch-action:pan-y pinch-zoom;cursor:text}.roster input:focus{outline:2px solid #15574b;border-color:transparent}.roster label:focus-within{color:#15574b}.roster input{color:#211e18}
 </style>
 <main><header><a href="index.html">‹ &nbsp;SwadyaSpace</a><div id="nav"></div></header><section id="view"></section></main><dialog id="modal"></dialog>
 <script>
@@ -108,6 +113,35 @@ function secret(p,n,i){
  return h+'</div>'
 }
 function save(){try{localStorage.setItem(pref,JSON.stringify({names:g.names,num:g.num,cards:g.cards,short:g.short}));sessionStorage.setItem(key,JSON.stringify(g))}catch{storageOK=false}}
+function positionRoster(){
+ const d=$('modal'),list=d.querySelector('.roster');
+ if(!list||!d.open)return;
+ const v=window.visualViewport,h=v?.height||innerHeight;
+ d.style.setProperty('--rosterHeight',Math.max(110,h-24)+'px');
+ d.style.setProperty('--rosterTop',((v?.offsetTop||0)+h/2)+'px');
+}
+function showSeat(){
+ const field=document.activeElement,list=field?.closest('.roster');
+ if(!list||!field.matches('input'))return;
+ const a=field.getBoundingClientRect(),b=list.getBoundingClientRect();
+ if(a.bottom>b.bottom-9||a.top<b.top+9)list.scrollTop+=a.top-b.top-12;
+}
+function rosterResize(){positionRoster();requestAnimationFrame(showSeat)}
+window.visualViewport?.addEventListener('resize',rosterResize);
+window.visualViewport?.addEventListener('scroll',positionRoster);
+window.addEventListener('resize',rosterResize);
+$('modal').addEventListener('focusin',()=>requestAnimationFrame(showSeat));
+$('modal').addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||e.isComposing||!e.target.matches('.roster input'))return;
+ e.preventDefault();
+ const next=$('modal').querySelector('[data-i="'+(Number(e.target.dataset.i)+1)+'"]');
+ if(next){next.focus({preventScroll:true});showSeat()}else $('modal').close();
+});
+function openRoster(){
+ const d=$('modal');
+ d.innerHTML='<div class="rosterHead"><h2>Posti al tavolo</h2>'+go('close','Fatto')+'</div><div class="roster"><p>Lascia vuoto per usare il numero. I nomi restano su questo dispositivo.</p>'+ids.map(j=>'<label><b>#'+(j+1)+'</b><input autocomplete="off" autocapitalize="words" enterkeyhint="'+(j===N-1?'done':'next')+'" data-i="'+j+'" maxlength="20" placeholder="Posto '+(j+1)+'" value="'+esc(g.names[j])+'"></label>').join('')+btn('clear','Cancella nomi','gap')+'</div>';
+ d.showModal();positionRoster();
+}
 function popup(html){$('modal').innerHTML=html+go('close','Chiudi');$('modal').showModal();$('modal').scrollTop=0}
 function guide(){
  const title=g.short?(N===8?'Originale':'Breve'):'Estesa',goal=g.short?3:4;
@@ -199,7 +233,7 @@ document.addEventListener('click',e=>{
  switch(act){
  case 'plus':g.num=Math.min(12,N+1);break;
  case 'minus':g.num=Math.max(5,N-1);break;
- case 'names':popup('<h2>Posti al tavolo</h2><p>Inserisci i nomi in ordine. Un campo vuoto usa il numero del posto. I nomi restano su questo dispositivo.</p>'+grid(ids.map(j=>'<label>#'+(j+1)+'<input autocomplete="off" data-i="'+j+'" maxlength="20" placeholder="Posto '+(j+1)+'" value="'+esc(g.names[j])+'"></label>').join(''))+btn('clear','Cancella nomi','gap'));return;
+ case 'names':openRoster();return;
  case 'clear':g.names.fill('');$('modal').close();break;
  case 'review':review=1;break;
  case 'reviewNext':review=review===N?false:review+1;break;
