@@ -1,0 +1,102 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090f17"><title>Radio Ombra · SwadyaSpace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090f17;color:#fff4df;font:16px/1.45 system-ui,sans-serif;--hot:#ff7654;--ice:#87e2d2;--line:#34404d}main{max-width:660px;margin:auto;padding:0 18px 40px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:66px}a{color:inherit;text-decoration:none;font-weight:720}button,input{font:inherit;color:inherit;min-width:0;background:#141e2a;border:1px solid var(--line);border-radius:14px;padding:13px 10px;width:100%;font-weight:680;cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere}button:active{transform:scale(.98)}button:disabled{opacity:.42;cursor:default}header button,.tiny{width:auto;border-radius:30px;font-size:14px;padding:10px 15px}button:hover:not(:disabled),button:focus-visible,input:focus{border-color:var(--ice)}.hero{position:relative;margin:0 -18px;overflow:hidden;height:clamp(210px,57vw,286px)}canvas{width:100%;height:100%}h1{position:absolute;left:18px;bottom:14%;font:1000 clamp(50px,13vw,84px)/.87 system-ui;letter-spacing:-.065em;margin:0;text-shadow:0 3px 22px #090f1766}h1 span{display:block;color:var(--hot)}h2{font-size:clamp(28px,7vw,40px);line-height:1.09;letter-spacing:-.04em;margin:14px 0;overflow-wrap:anywhere}h3{margin:22px 0 9px;font-size:17px}small,.tag{font:bold 12px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ice)}p{color:#b5c3cf;margin:8px 0 15px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.opt{text-align:left;padding:14px;font-size:17px}.opt span{display:block;font-size:13px;font-weight:450;color:#bac6d0;margin-top:3px}.on{border-color:var(--ice);background:#143235;color:#bcfff2}.on:after{content:" ✓";color:var(--ice)}.opt.on:after{display:none}.opt.on:before{content:"✓";float:right;color:var(--ice)}.go{background:var(--hot);color:#180f0d;border:none;margin-top:16px;padding:16px;font-size:18px}.box,details,dialog{background:#101924;border:1px solid #293645;border-radius:18px;padding:16px;margin-top:14px}summary{cursor:pointer;font-weight:650}details .grid{margin-top:12px}input{font-size:16px;cursor:text}dialog{margin:auto;color:inherit;width:min(94%,560px);max-height:88dvh}dialog::backdrop{background:#03070ede}.score{font-weight:800;font-size:18px;padding:10px 0}.red{color:var(--hot)}.ice{color:var(--ice)}.rail{display:flex;gap:5px;margin:10px 0 22px}.rail b{flex:1;background:#233041;text-align:center;padding:8px 0;border-radius:8px;font-size:14px}.rail .ok{background:var(--hot);color:#140a06}.rail .bad{background:#44516c}.rail .current{outline:2px solid var(--ice)}.secret{text-align:center;padding:45px 12px;background:radial-gradient(ellipse at top,#193740,transparent 70%);min-height:320px}.secret button{margin-top:18px}.secret h2{margin:28px 0}.log{border-top:1px solid var(--line);padding-top:12px;font-size:14px}table{width:100%;text-align:center;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #334053}#view{animation:appear .24s ease} @keyframes appear{from{opacity:.6;transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){#view{animation:none}}@media(min-width:700px){.hero{border-radius:22px}main{padding-top:20px}}.gap{margin-top:12px}.muted{color:#a6b9c9;font-size:14px}
+</style>
+<main><header><a href="index.html">‹ &nbsp;SwadyaSpace</a><div id="nav"></div></header><section id="view"></section></main><dialog id="modal"></dialog>
+<script>
+const $=id=>document.getElementById(id),key='radio-ombra-1',ids=[0,1,2,3,4,5,6,7],fresh=()=>({phase:'home',names:ids.map(()=>''),cards:false,short:false});
+let g=fresh(),privateView=false,storageOK=true;
+try{g=JSON.parse(sessionStorage.getItem(key))||g}catch{storageOK=false}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),name=i=>esc(g.names[i].trim()||'Giocatore '+(i+1)),list=a=>a.map(name).join(' · ');
+const plan=()=>g.short?[[3,1],[4,1],[4,1],[5,2],[5,1]]:[[3,1],[4,2],[4,1],[5,2],[4,2],[5,2],[5,2]];
+const btn=(a,t,c='',off=false)=>'<button data-a="'+a+'" class="'+c+'" '+(off?'disabled':'')+'>'+t+'</button>',go=(a,t,d)=>btn(a,t,'go',d),grid=s=>'<div class="grid">'+s+'</div>',tag=t=>'<small>'+t+'</small>';
+function art(){
+ const c=$('sky'),w=c.clientWidth,h=c.clientHeight;c.width=w*2;c.height=h*2;const x=c.getContext('2d');x.scale(2,2);
+ let seed=79,r=()=>((seed=seed*16807%2147483647)/2147483647);
+ const grad=x.createLinearGradient(0,0,0,h);['#0d1e30','#385465','#ff9669','#141f2b'].forEach((a,i)=>grad.addColorStop([0,.42,.78,1][i],a));x.fillStyle=grad;x.fillRect(0,0,w,h);
+ const cx=w*.744,cy=h*.48,R=h*.37;
+ function circle(a,b,r,color,fill=true){x.beginPath();x.arc(a,b,r,0,7);if(fill){x.fillStyle=color;x.fill()}else{x.strokeStyle=color;x.stroke()}}
+ for(let i=0;i<125;i++)circle(r()*w,r()*h*.58,r()*.95,'#fff6dc99');
+ circle(cx,cy,R,'#ff6948');for(let i=1;i<4;i++)circle(cx,cy,R+i*10,'#ffebc544',false);
+ for(let i=0;i<60;i++){x.fillStyle='#ffcd9433';x.fillRect(cx-R+r()*R*2,cy+r()*R,r()*R*.72,1)}
+ function line(a,b,c,d,th=1,color='#091523'){x.strokeStyle=color;x.lineWidth=th;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()}
+ for(let j=0;j<4;j++){let color=['#6c5960','#384353','#182939','#090f17'][j];x.fillStyle=color;x.beginPath();x.moveTo(0,h);for(let a=0;a<=w+2;a+=2){let y=h*(.59+j*.103+.058*Math.sin(a/37+j*4)+.035*Math.sin(a/21)+.012*r());if(j===3)y-=h*.14*Math.exp(-(((a-cx)/53)**2));x.lineTo(a,y);if(j>=2&&Math.abs(a-cx)>25){let t=r()*h*.09;x.lineTo(a+1,y-t);x.lineTo(a+3,y)}}x.lineTo(w,h);x.fill()}
+ const top=h*.245,base=h*.83;for(let s of [-1,1]){line(cx,top,cx+s*17,base,3);line(cx,top+42,cx+s*78,base);for(let i=0;i<9;i++){let d=(base-top)/9;line(cx+s*i*1.9,top+d*i,cx-s*(i+1)*1.9,top+d*(i+1),1.6);line(cx-1.9*i,top+d*i,cx+1.9*i,top+d*i,2)}}
+ line(cx,top-18,cx,base,2);line(cx-12,top+22,cx+12,top+22,4);circle(cx,top-18,3,'#fff5cd');for(let j of [9,16,23])circle(cx,top-18,j,'#fff8dd99',false);
+ let shade=x.createLinearGradient(0,0,w*.69,0);shade.addColorStop(0,'#090f17ee');shade.addColorStop(1,'#090f1700');x.fillStyle=shade;x.fillRect(0,0,w,h);
+ for(let i=0;i<w*h*.25;i++){x.fillStyle=r()<.5?'#ffffff0d':'#00000018';x.fillRect(r()*w,r()*h,1,1)}
+}
+function save(){try{sessionStorage.setItem(key,JSON.stringify(g))}catch{storageOK=false}}
+function popup(html){$('modal').innerHTML=html+go('close','Chiudi');$('modal').showModal();$('modal').scrollTop=0}
+function guide(){popup('<h2>Radio Ombra</h2><p>Otto persone, una stazione isolata. I cinque tecnici rossi vogliono trasmettere il segnale. I tre infiltrati neri cercano di interromperlo. Solo gli infiltrati conoscono i compagni.</p><h3>Al tavolo</h3><p>Sedetevi in ordine di elenco. Il capitano propone una squadra e può includersi. Discutete, poi tutti votano insieme col pollice. Servono 5 sì. A ogni proposta il comando passa a sinistra. Cinque rifiuti di fila danno la vittoria ai neri.</p><p>Solo la squadra agisce in segreto. I tecnici trasmettono sempre, gli infiltrati possono sabotare o fingersi tecnici. Se i sabotaggi raggiungono la soglia, punto ai neri. Altrimenti punto ai rossi.</p>'+(g.short?'<h3>Tabellone breve</h3><p>Tre punti per vincere. Dopo ogni missione fallita, il capitano uscente perde il collegamento per una missione. Vota e discute, ma resta fuori squadra.</p>':'<h3>Variante lunga · 4 punti</h3><p>Opzione Radio silenziosa – dopo un sabotaggio riuscito, il capitano uscente può mettere fuori squadra una persona per la missione successiva. Può ancora parlare, votare e fare il capitano. Applicatela a voce se siete tutti d’accordo.</p>')+'<table><tr><th>Missione</th><th>In squadra</th><th>Sabotaggi</th></tr>'+plan().map(([n,k],i)=>'<tr><td>'+(i+1)+'</td><td>'+n+'</td><td>'+k+'</td></tr>').join('')+'</table><h3>Con le carte</h3><p>Distribuite 5 rosse e 3 nere coperte. A occhi chiusi, solo i neri si guardano. Per la missione date a ciascun partecipante una rossa e una nera extra. Giocatene una coperta e scartate l’altra coperta. Mescolate separatamente prima di scoprire solo le giocate.</p><h3>Un telefono</h3><p>Passatelo alla persona indicata. Tenete lo schermo privato. Ruoli e partita restano nella sessione della scheda e sono accessibili a chi la ispeziona. Chiudendo la scheda potreste perdere la partita.</p>')}
+function render(){
+ save();let p=g.phase,h='',l=g.log||[],i=l.length,a=l.filter(e=>e.ok).length,b=i-a,goal=g.short?3:4,[n,k]=plan()[i]||[],t=g.team||[],spy=j=>g.spies.includes(j);
+ $('nav').innerHTML=(p==='home'?'':btn('exit','Esci','tiny'))+' '+btn('help','Regole','tiny');
+ if(p==='home'){
+ const opt=(act,yes,title,sub)=>btn(act,title+'<span>'+sub+'</span>','opt '+(yes?'on':''));
+ h='<div class="hero"><canvas id="sky"></canvas><h1>RADIO<span>OMBRA</span></h1></div><div class="row gap">'+tag('8 giocatori')+'<b><span class="red">5 tecnici</span> &nbsp;·&nbsp; 3 infiltrati</b></div><h3>Come giocate?</h3>'+grid(opt('phone',!g.cards,'Un telefono','Ruoli e azioni segrete')+opt('cards',g.cards,'Con le carte','Il telefono fa da arbitro'))+'<h3>Formato</h3>'+grid(opt('long',!g.short,'La nostra','7 missioni · 4 punti')+opt('short',g.short,'Breve','5 missioni · 3 punti'))+'<details><summary>Nomi al tavolo <span class="muted"> · facoltativi</span></summary><p>In ordine di posto, verso sinistra.</p>'+grid(ids.map(j=>'<input autocomplete="off" data-i="'+j+'" maxlength="20" aria-label="Giocatore '+(j+1)+'" placeholder="Giocatore '+(j+1)+'" value="'+esc(g.names[j])+'">').join(''))+'</details>'+go('start','Inizia partita &nbsp; →');
+ }else if(p==='prepare')h=tag('Carte · Ruoli')+'<h2>Preparate il mazzo</h2><p>Mescolate 5 rosse e 3 nere. Distribuite una carta coperta a testa e guardatela in segreto.</p><div class="box">Tutti chiudono gli occhi. Solo i neri li aprono per riconoscersi, poi li richiudono. Ora tutti possono guardare.</div>'+go('ready','Ruoli assegnati');
+ else if(p==='roles'||p==='action'){
+ const role=p==='roles',j=role?g.cursor:t[g.cursor],black=spy(j);
+ h='<div class="secret">'+tag((role?'Identità':'Missione '+(i+1))+' · '+(g.cursor+1)+' / '+(role?8:n))+'<h2>'+name(j)+'</h2>';
+ if(!privateView)h+='<p>Passa il telefono a questa persona.<br>Apri solo quando nessuno guarda.</p>'+go('show',role?'Scopri il tuo ruolo':'Apri trasmissione');
+ else if(role)h+='<h2 class="'+(black?'ice':'red')+'">'+(black?'Infiltrato · Nero':'Tecnico · Rosso')+'</h2><p>'+(black?'Con te ci sono '+list(g.spies.filter(v=>v!==j))+'. Puoi sabotare o trasmettere.':'Proteggi il segnale. Trasmetti sempre.')+'</p>'+go('hide','Copri e continua');
+ else h+='<p>Servono '+k+' sabotaggi per bloccare il segnale.</p>'+btn('send','Trasmetti')+btn('jam','Sabota','',!black);
+ h+='</div>';
+ }else{
+ h='<div class="row score"><span class="red">Rossi &nbsp;'+a+'</span>'+tag('A '+goal+' punti')+'<span>'+b+' &nbsp; Neri</span></div><div class="rail">'+plan().map((_,j)=>'<b class="'+(j<i?l[j].ok?'ok':'bad':j===i&&p!=='end'&&p!=='result'?'current':'')+'">'+(j<i?l[j].ok?'R':'N':j+1)+'</b>').join('')+'</div>';
+ if(p==='team'||p==='vote'||p==='count'){
+ h+=tag('Missione '+(i+1)+' / '+plan().length)+'<h2>Capitano · '+name(g.cap)+'</h2><p>'+n+' in squadra &nbsp;·&nbsp; '+k+' '+(k===1?'sabotaggio':'sabotaggi')+' per bloccare</p>';
+ const last=g.votes.filter(v=>!v.rejected).at(-1),blocked=g.short&&i&& !l[i-1].ok&&p==='team'?last.cap:-1;
+ if(blocked!==-1)h+='<p class="ice">Fuori frequenza · '+name(blocked)+' vota ma resta fuori squadra per questa missione.</p>';
+ if(p==='team')h+='<div class="row"><b>Scegli la squadra</b><span>'+t.length+' / '+n+'</span></div><div class="gap">'+grid(ids.map(j=>btn('pick'+j,name(j),t.includes(j)?'on':'',j===blocked||t.length===n&&!t.includes(j))).join(''))+'</div>'+go('propose','Proponi squadra',t.length!==n)+(i===0&&!g.reject?btn('capt','Cambia primo capitano','gap'):'');
+ else h+='<div class="box">'+tag('Squadra')+'<h3>'+list(t)+'</h3></div>';
+ if(p==='vote')h+='<h2>Alzate i pollici</h2><p>Votate tutti insieme. Con 4 sì la proposta è respinta. Al quinto rifiuto consecutivo vincono i neri.</p>'+go('yes','Approvata · 5–8 sì')+btn('no','Respinta · 0–4 sì','gap')+btn('edit','Modifica squadra','gap');
+ if(p==='count')h+='<h3>Quante carte nere?</h3><p>Ognuno in squadra riceve una rossa e una nera extra. Giocate una carta coperta, scartate l’altra coperta. Mescolate le giocate prima di girarle.</p>'+grid([0,1,2,3].map(j=>btn('num'+j,j+(j===1?' nera':' nere'),g.count===j?'on':'')).join(''))+go('record','Conferma esito',g.count==null);
+ if(g.reject&&p!=='count')h+='<p>Proposte respinte di fila · '+g.reject+' / 5</p>';
+ }
+ if(p==='reveal')h+='<h2>Segnale ricevuto</h2><p>Rimetti il telefono al centro del tavolo.</p>'+go('record','Rivela il risultato');
+ if(p==='result'){let e=l[i-1];h+=tag('Missione '+i)+'<h2>'+(e.ok?'Segnale trasmesso':'Segnale interrotto')+'</h2><p>Sabotaggi trovati · '+e.count+' su '+e.size+' carte. Soglia · '+e.threshold+'</p>'+go('next',Math.max(a,b)>=goal?'Mostra vincitori':'Missione '+(i+1)+' →')}
+ if(p==='end')h+=tag('Fine partita')+'<h2>Vincono i '+(a>=goal?'rossi':'neri')+'!</h2>'+(g.reject===5?'<p>Cinque squadre respinte di fila.</p>':'')+'<p>'+(g.cards?'Ora scoprite le carte ruolo.':'Infiltrati · '+list(g.spies))+'</p>'+go('start','Rivincita con gli stessi nomi')+btn('reset','Nuova configurazione','gap');
+ if(l.length||g.votes.length)h+='<details><summary>Registro della partita</summary>'+g.votes.map(v=>'<p class="log"><b>M'+v.m+' · '+name(v.cap)+'</b><br>'+list(v.team)+'<br>'+(v.rejected?'Respinta':l[v.m-1]?'Sabotaggi · '+l[v.m-1].count+' / soglia '+l[v.m-1].threshold:'Approvata')+'</p>').join('')+'</details>';
+ }
+ $('view').innerHTML=h+(storageOK?'':'<p>Salvataggio non disponibile. Tieni aperta la pagina.</p>');if($('sky'))art()
+}
+function random(n){return Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*n)}
+function begin(){
+ const labels=ids.map(j=>name(j).toLowerCase());if(new Set(labels).size!==8){popup('<p>Usate nomi diversi per riconoscervi.</p>');return false}
+ let pool=ids.slice();Object.assign(g,{phase:g.cards?'prepare':'roles',cap:random(8),spies:g.cards?[]:[8,7,6].map(n=>pool.splice(random(n),1)[0]),cursor:0,log:[],votes:[],team:[],reject:0,count:null});return true
+}
+function rotate(){g.cap=(g.cap+1)%8;g.team=[];g.phase='team'}
+document.addEventListener('input',e=>{if(e.target.dataset.i!=null){g.names[e.target.dataset.i]=e.target.value;save()}});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button');if(!el||el.disabled||e.detail>1)return;
+ let act=el.dataset.a,old=g.phase;
+ if(act==='help'){conceal();return guide()}
+ if(act==='exit')conceal();if(act==='exit')return popup('<h2>Interrompere la partita?</h2><p>Perderai i risultati. I nomi rimarranno pronti per la prossima partita.</p>'+btn('reset','Termina partita'));
+ if(act==='close')return $('modal').close();
+ privateView=false;
+ switch(act){
+ case 'reset':$('modal').close();g={...fresh(),names:g.names,cards:g.cards,short:g.short};break;
+ case 'cards':case 'phone':g.cards=act==='cards';break;
+ case 'long':case 'short':g.short=act==='short';break;
+ case 'start':if(!begin())return;break;
+ case 'ready':case 'edit':g.phase='team';break;
+ case 'show':privateView=true;break;
+ case 'hide':if(++g.cursor===8)g.phase='team';break;
+ case 'capt':g.cap=(g.cap+1)%8;break;
+ case 'propose':g.phase='vote';break;
+ case 'yes':case 'no':
+ g.votes.push({m:g.log.length+1,team:g.team.slice(),cap:g.cap,rejected:act==='no'});
+ if(act==='no'){rotate();if(++g.reject===5)g.phase='end'}
+ else {g.reject=0;g.cursor=0;g.count=g.cards?null:0;g.phase=g.cards?'count':'action'}break;
+ case 'send':case 'jam':if(act==='jam')g.count++;if(++g.cursor===g.team.length)g.phase='reveal';break;
+ case 'record':{const [size,threshold]=plan()[g.log.length];g.log.push({size,threshold,count:g.count,ok:g.count<threshold});g.phase='result';break}
+ case 'next':rotate();if([true,false].some(x=>g.log.filter(e=>e.ok===x).length>=(g.short?3:4)))g.phase='end';break;
+ default:if(act.startsWith('pick')){let j=+act.slice(4);g.team=g.team.includes(j)?g.team.filter(v=>v!==j):[...g.team,j].sort((a,b)=>a-b)}else if(act.startsWith('num'))g.count=+act.slice(3)
+ }
+ render();if(g.phase!==old||act==='show'||act==='hide'||act==='send'||act==='jam')window.scrollTo(0,0)
+});
+function conceal(){if(privateView){privateView=false;render()}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)conceal()});window.addEventListener('pagehide',conceal);window.addEventListener('resize',()=>{if($('sky'))art()});render();
+</script></html>
