@@ -1,5 +1,5 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eee3c9"><title>USA vs Messico · SwadyaSpace</title>
-<link rel="preload" href="frontiera.webp" as="image"><style>
+<link rel="preload" href="frontiera.webp"><link rel="preload" as="image" href="frontiera2.webp"><link rel="preload" as="image" href="azioni.webp" as="image"><style>
 *{box-sizing:border-box}body{margin:0;background:#090f17;color:#fff4df;font:16px/1.45 system-ui,sans-serif;--hot:#ff7654;--ice:#87e2d2;--line:#34404d}main{max-width:660px;margin:auto;padding:0 18px 40px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:66px}a{color:inherit;text-decoration:none;font-weight:720}button,input{font:inherit;color:inherit;min-width:0;background:#141e2a;border:1px solid var(--line);border-radius:14px;padding:13px 10px;width:100%;font-weight:680;cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere}button:active{transform:scale(.98)}button:disabled{opacity:.42;cursor:default}header button,.tiny{width:auto;border-radius:30px;font-size:14px;padding:10px 15px}button:hover:not(:disabled),button:focus-visible,input:focus{border-color:var(--ice)}.hero{position:relative;margin:0 -18px;overflow:hidden;height:clamp(210px,57vw,286px)}canvas{width:100%;height:100%}h1{position:absolute;left:18px;bottom:14%;font:1000 clamp(35px,10.5vw,68px)/.87 system-ui;letter-spacing:-.065em;margin:0;text-shadow:0 3px 22px #090f1766}h1 span{display:block;color:var(--hot)}h2{font-size:clamp(28px,7vw,40px);line-height:1.09;letter-spacing:-.04em;margin:14px 0;overflow-wrap:anywhere}h3{margin:22px 0 9px;font-size:17px}small,.tag{font:bold 12px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ice)}p{color:#b5c3cf;margin:8px 0 15px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.opt{text-align:left;padding:14px;font-size:17px}.opt span{display:block;font-size:13px;font-weight:450;color:#bac6d0;margin-top:3px}.on{border-color:var(--ice);background:#143235;color:#bcfff2}.on:after{content:" ✓";color:var(--ice)}.opt.on:after{display:none}.opt.on:before{content:"✓";float:right;color:var(--ice)}.go{background:var(--hot);color:#180f0d;border:none;margin-top:16px;padding:16px;font-size:18px}.box,details,dialog{background:#101924;border:1px solid #293645;border-radius:18px;padding:16px;margin-top:14px}summary{cursor:pointer;font-weight:650}details .grid{margin-top:12px}input{font-size:16px;cursor:text}dialog{margin:auto;color:inherit;width:min(94%,560px);max-height:88dvh}dialog::backdrop{background:#03070ede}.score{font-weight:800;font-size:18px;padding:10px 0}.red{color:var(--hot)}.ice{color:var(--ice)}.rail{display:flex;gap:5px;margin:10px 0 22px}.rail b{flex:1;background:#233041;text-align:center;padding:8px 0;border-radius:8px;font-size:14px}.rail .ok{background:var(--hot);color:#140a06}.rail .bad{background:#44516c}.rail .current{outline:2px solid var(--ice)}.secret{text-align:center;padding:45px 12px;background:radial-gradient(ellipse at top,#193740,transparent 70%);min-height:320px}.secret button{margin-top:18px}.secret h2{margin:28px 0}.log{border-top:1px solid var(--line);padding-top:12px;font-size:14px}table{width:100%;text-align:center;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #334053}#view{animation:appear .24s ease} @keyframes appear{from{opacity:.6;transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){#view{animation:none}}@media(min-width:700px){.hero{border-radius:22px}main{padding-top:20px}}.gap{margin-top:12px}.muted{color:#a6b9c9;font-size:14px}
 body{min-height:0;background-attachment:fixed;--ice:#7ce6d3;--hot:#ff6546;--line:#4b4037;background:radial-gradient(ellipse at 50% 0,#45261d,transparent 52vh),#110f10;color:#fff1d2;--gold:#ffce78}main{max-width:530px}header{height:56px}header a{font-size:14px}button,input,.box,details,dialog{background:#211e1d;border-color:#49423b;border-radius:12px}dialog input{background:#151312}p,.muted,.opt span{color:#c6bbb1}small{color:var(--gold)}h3{margin:14px 0 7px;font-size:15px}h2{font-family:Georgia,serif;letter-spacing:-.03em}.poster{height:clamp(210px,62vw,305px);display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;margin:3px 0 9px}.poster:before{content:'';position:absolute;inset:0 -16px;background:repeating-conic-gradient(from 6deg,#ffc15921 0 4deg,transparent 4deg 10deg);mask-image:radial-gradient(ellipse,black,transparent 72%);z-index:-1}
 .portrait,.back{position:relative;aspect-ratio:3/4;border-radius:15px;background:#1a1010;border:3px solid #f6c575;box-shadow:0 12px 24px #0009,inset 0 0 0 2px #32180e;overflow:hidden;isolation:isolate}
@@ -70,6 +70,32 @@ dialog[open]:has(.roster){position:fixed;inset:auto 0;top:var(--rosterTop,50dvh)
 .rosterHead h2{font-size:21px;margin:0}.rosterHead button{width:auto;margin:0;padding:8px 16px;font-size:16px;box-shadow:none}
 .roster{overflow-y:auto;min-height:0;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch;padding:8px 14px 14px;scroll-padding-block:8px}
 .roster p{font-size:13px;margin:0 0 8px}.roster label{display:flex;align-items:center;gap:8px;padding:4px 0}.roster label b{width:34px;flex:none;text-align:center}.roster input{font-size:16px;padding:10px;touch-action:pan-y pinch-zoom;cursor:text}.roster input:focus{outline:2px solid #15574b;border-color:transparent}.roster label:focus-within{color:#15574b}.roster input{color:#211e18}
+
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px auto 0;max-width:440px}
+.secret .choices button{display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0;padding:0 2px 9px;background:#124b3c;color:#fff4d6;border:2px solid #222017;border-radius:8px;box-shadow:0 3px #201d16;transition:scale .12s}
+.secret .choices .sabotage{background:#a1291b}
+.choices i{display:block;width:100%;height:clamp(85px,18dvh,146px);background:#00351d;border-radius:5px 5px 0 0}.choices .sabotage i{background:#9e0800}.choices i:before{content:"";display:block;height:100%;margin:auto;aspect-ratio:1;max-width:100%;background:url(azioni.webp) left center/200% 100% no-repeat;border-radius:5px 5px 0 0}
+.choices .sabotage i:before{background-position:right center}
+.choices strong{font:900 clamp(16px,4.7vw,22px)/1.2 Georgia,serif;letter-spacing:-.03em;margin:7px 0 3px}
+.choices span{font-size:clamp(12px,3.3vw,14px);font-weight:550}
+.choices button:disabled{filter:grayscale(1);opacity:.54}
+.choices button:active:not(:disabled){scale:.96}
+#view[data-phase=action] .face{width:min(43vw,24dvh,200px);margin:10px auto}
+#view[data-phase=action] p{font-size:14px;margin:7px 0}
+#view[data-phase=action] h2{margin:8px 0;font-size:clamp(22px,4dvh,32px)}
+@media(max-height:630px){.choices i{height:94px}.choices strong{margin-top:4px}#view[data-phase=action] .face{width:21dvh}}
+@media(orientation:landscape) and (max-height:510px){.choices{margin-inline:32% auto}.choices i{height:78px}#view[data-phase=action] .face{width:22%;float:left;margin:0 10px 0 0}}
+@media(prefers-reduced-motion:no-preference){
+ .choices button{animation:drawChoice .32s cubic-bezier(.16,.76,.25,1) backwards}
+ .choices .sabotage{animation-delay:65ms}
+ .secret .back{animation:giveCard .34s cubic-bezier(.16,.76,.25,1)}
+ .win{animation:stampCard .48s cubic-bezier(.16,.76,.25,1)}
+ .rail .current{animation:ink .48s ease-out}
+}
+@keyframes ink{from{outline-offset:6px;outline-color:transparent}}
+@keyframes giveCard{from{opacity:0;transform:translateX(26px) rotate(7deg)}}
+@keyframes drawChoice{from{opacity:0;transform:translateY(14px) rotateX(14deg)}}
+@keyframes stampCard{0%{opacity:0;transform:scale(1.13) rotate(-6deg)}70%{transform:scale(.97) rotate(1deg)}}
 </style>
 <main><header><a href="index.html">‹ &nbsp;SwadyaSpace</a><div id="nav"></div></header><section id="view"></section></main><dialog id="modal"></dialog>
 <script>
@@ -87,7 +113,7 @@ function plan(){
 }
 const btn=(a,t,c='',off=false)=>'<button data-a="'+a+'" class="'+c+'" '+(off?'disabled':'')+'>'+t+'</button>',go=(a,t,d)=>btn(a,t,'go',d),grid=s=>'<div class="grid">'+s+'</div>',tag=t=>'<small>'+t+'</small>';
 function tile(mx,v){
- return v?'style="background-image:url(frontiera.webp);background-size:400% 200%;background-position:'+((v-1)*100/3)+'% '+(mx?100:0)+'%"':''
+ return v?'style="background-image:url('+(v>4?'frontiera2':'frontiera')+'.webp);background-size:400% 200%;background-position:'+(((v-1)%4)*100/3)+'% '+(mx?100:0)+'%"':''
 }
 function portrait(mx,variant='',v=0){
  return '<div class="portrait '+(mx?'mx':'us')+' '+variant+'"><div class="print" '+tile(mx,v)+'></div><strong>'+(mx?'♠ &nbsp; MESSICO':'♥ &nbsp; USA')+'</strong></div>'
@@ -108,8 +134,11 @@ function secret(p,n,i){
  if(!privateView)return h+'<p>Passa il telefono a</p><h2>'+name(j)+'</h2><button class="back" data-a="show" aria-label="Scopri la carta"><em>★</em><b>?</b><em>★</em></button><p>Tocca la carta solo quando sei pronto.</p>'+go('show',role?'Scopri il ruolo':'Apri in privato')+(check?btn('reviewNext','Salta posto','gap')+btn('reviewEnd','Torna al tavolo','gap'):'')+'</div>';
  h+='<h2>'+name(j)+'</h2>'+portrait(black,'face',g.faces?.[j]??0)+'<b class="'+(black?'ice':'red')+'">'+(black?'Messicano · Nero':'Americano · Rosso')+'</b>';
  if(black)h+='<p>Compagni · '+list(g.spies.filter(v=>v!==j))+'</p>';
- if(role)h+='<p>'+(black?'Puoi trasmettere oppure sabotare.':'Devi sempre trasmettere.')+'</p>'+go(check?'reviewNext':'hide','Copri e continua');
- else h+='<p>Sabotaggi necessari · '+plan()[i][1]+'</p>'+grid(btn('send','Trasmetti','on')+btn('jam','Sabota','',!black));
+ if(role)h+='<p>'+(black?'Puoi aiutare la squadra o sabotare la missione.':'Aiuti sempre la squadra.')+'</p>'+go(check?'reviewNext':'hide','Copri e continua');
+ else {
+ const k=plan()[i][1];
+ h+='<p class="limit">'+(k===1?'Basta un sabotaggio':'Servono '+k+' sabotaggi')+' per far fallire la missione.</p><div class="choices">'+btn('send','<i></i><strong>Aiuta la squadra</strong><span>Nessun sabotaggio</span>','assist')+btn('jam','<i></i><strong>Sabota</strong><span>'+(black?'+1 sabotaggio':'Solo per il Messico')+'</span>','sabotage',!black)+'</div>'
+ }
  return h+'</div>'
 }
 function save(){try{localStorage.setItem(pref,JSON.stringify({names:g.names,num:g.num,cards:g.cards,short:g.short}));sessionStorage.setItem(key,JSON.stringify(g))}catch{storageOK=false}}
@@ -149,7 +178,7 @@ function guide(){
  const tabbar=tabs.map((v,i)=>'<input type="radio" name="page" id="rule'+i+'" '+(active===i?'checked':'')+'><label for="rule'+i+'">'+v+'</label>').join('');
  const panel=(i,str)=>'<section class="sheet sheet'+i+'">'+str+'</section>';
  const faction=(mx,num,title,desc)=>'<div class="faction">'+portrait(mx,'',mx?2:0)+'<div><h3>'+num+' '+title+'</h3>'+desc+'</div></div>';
- const start=faction(false,U,'americani','Carte rosse. Trasmettono sempre per far riuscire la missione.')+faction(true,M,'messicani','Carte nere. Si conoscono tra loro e possono trasmettere o sabotare.')+
+ const start=faction(false,U,'americani','Carte rosse. Aiutano sempre la squadra.')+faction(true,M,'messicani','Carte nere. Si conoscono tra loro e possono aiutare la squadra o sabotare.')+
  (g.cards?'<h3>Preparate il mazzo</h3>Distribuite '+U+' rosse e '+M+' nere coperte. Tutti chiudono gli occhi. Solo i messicani li aprono per riconoscersi e poi li richiudono.':'<h3>Passate il telefono</h3>Seguite i posti in ordine. Guardate la carta in privato e copritela prima di passare il telefono. I messicani vedono anche i compagni.<p class="muted">I ruoli restano nella scheda e sono visibili a chi la ispeziona. Chiudendola potreste perdere la partita.</p>');
  const turn='<h3>★ Il capitano propone</h3>Può scegliere chiunque, anche sé stesso e chi è appena andato in missione. Il comando passa a sinistra dopo ogni proposta.<h3>Votate tutti insieme</h3>Alzate o abbassate il pollice. Serve la maggioranza.'+
  '<div class="ballot"><b>'+Q+' sì su '+N+' · passa</b><div>'+ids.map(j=>(j<Q?'<i>✓':'<i style="background:#8c3523">×')+'</i>').join('')+'</div><span>Con '+(Q-1)+' sì si cambia capitano.</span></div>Al quinto rifiuto consecutivo vincono i messicani.<h3>Agisce solo la squadra</h3>'+
@@ -181,7 +210,7 @@ function render(){
  else if(p==='roles'||p==='action'||p==='review'){
  h=secret(p,n,i);
  }else{
- h='<div class="row score"><span class="red"><i '+tile(false,i%5)+'></i>USA <b>'+a+'</b></span>'+tag('A '+goal+' punti')+'<span><b>'+b+'</b> Mexico<i '+tile(true,i%5)+'></i></span></div><div class="rail">'+plan().map((_,j)=>'<b class="'+(j<i?l[j].ok?'ok':'bad':j===i&&p!=='end'&&p!=='result'?'current':'')+'">'+(j<i?l[j].ok?'US':'MX':j+1)+'</b>').join('')+'</div>';
+ h='<div class="row score"><span class="red"><i '+tile(false,i%9)+'></i>USA <b>'+a+'</b></span>'+tag('A '+goal+' punti')+'<span><b>'+b+'</b> Mexico<i '+tile(true,i%9)+'></i></span></div><div class="rail">'+plan().map((_,j)=>'<b class="'+(j<i?l[j].ok?'ok':'bad':j===i&&p!=='end'&&p!=='result'?'current':'')+'">'+(j<i?l[j].ok?'US':'MX':j+1)+'</b>').join('')+'</div>';
  if(p==='team'||p==='vote'||p==='count'){
  if(p!=='team')h+=tag('Missione '+(i+1)+' / '+plan().length)+'<h2>Capitano · '+name(g.cap)+'</h2><p>'+n+' in squadra &nbsp;·&nbsp; '+k+' '+(k===1?'sabotaggio':'sabotaggi')+' per bloccare</p>';
  if(p==='team'){
@@ -195,9 +224,9 @@ function render(){
  if(p==='count')h+='<h3>Quante carte nere?</h3><p>Giocate una carta coperta a testa. Mescolate le giocate e contate le nere.</p>'+grid(ids.slice(0,Math.min(M,n)+1).map(j=>btn('num'+j,j+' ♠',g.count===j?'on':'')).join(''))+go('record','Conferma esito',g.count==null);
  if(g.reject&&p!=='count')h+='<p class="refused">Rifiuti di fila · '+g.reject+' / 5</p>';
  }
- if(p==='reveal')h+='<h2>Segnale ricevuto</h2><p>Rimetti il telefono al centro del tavolo.</p>'+go('record','Rivela il risultato');
- if(p==='result'){let e=l[i-1];h+=portrait(!e.ok,'win',i%5)+tag('Missione '+i)+'<h2>'+(e.ok?'Segnale trasmesso':'Segnale interrotto')+'</h2><p>Sabotaggi trovati · '+e.count+' su '+e.size+' carte. Soglia · '+e.threshold+'</p>'+go('next',Math.max(a,b)>=goal?'Mostra vincitori':'Missione '+(i+1)+' →')}
- if(p==='end')h+=portrait(a<goal,'win',(i+1)%5)+tag('Fine partita')+'<h2>Vincono '+(a>=goal?'gli americani':'i messicani')+'!</h2>'+(g.reject===5?'<p>Cinque squadre respinte di fila.</p>':'')+'<p>'+(g.cards?'Ora scoprite le carte ruolo.':'Messicani · '+list(g.spies))+'</p>'+go('start','Rivincita con gli stessi nomi')+btn('reset','Nuova configurazione','gap');
+ if(p==='reveal')h+='<h2>Scelte raccolte</h2><p>Rimetti il telefono al centro del tavolo.</p>'+go('record','Rivela il risultato');
+ if(p==='result'){let e=l[i-1];h+=portrait(!e.ok,'win',i%9)+tag('Missione '+i)+'<h2>'+(e.ok?'Missione riuscita':'Missione sabotata')+'</h2><p>Sabotaggi trovati · '+e.count+' su '+e.size+' carte. Soglia · '+e.threshold+'</p>'+go('next',Math.max(a,b)>=goal?'Mostra vincitori':'Missione '+(i+1)+' →')}
+ if(p==='end')h+=portrait(a<goal,'win',(i+1)%9)+tag('Fine partita')+'<h2>Vincono '+(a>=goal?'gli americani':'i messicani')+'!</h2>'+(g.reject===5?'<p>Cinque squadre respinte di fila.</p>':'')+'<p>'+(g.cards?'Ora scoprite le carte ruolo.':'Messicani · '+list(g.spies))+'</p>'+go('start','Rivincita con gli stessi nomi')+btn('reset','Nuova configurazione','gap');
  if(p!=='team'&&p!=='reveal'&&g.votes.length)h+=btn('history','Registro','history');
 
  }
@@ -213,7 +242,7 @@ function begin(){
  const labels=ids.map(j=>name(j).toLowerCase());if(new Set(labels).size!==N){popup('<p>Usate nomi diversi per riconoscervi.</p>');return false}
  let pool=ids.slice();Object.assign(g,{phase:g.cards?'prepare':'roles',cap:random(N),spies:g.cards?[]:ids.slice(0,M).map(()=>pool.splice(random(pool.length),1)[0]),cursor:0,log:[],votes:[],team:[],reject:0,count:null});
  g.faces=[];for(const black of [true,false]){
- let deck=[];for(const j of ids.filter(v=>g.spies.includes(v)===black)){if(!deck.length)deck=[0,1,2,3,4];g.faces[j]=deck.splice(random(deck.length),1)[0]}
+ let deck=[];for(const j of ids.filter(v=>g.spies.includes(v)===black)){if(!deck.length)deck=[0,1,2,3,4,5,6,7,8];g.faces[j]=deck.splice(random(deck.length),1)[0]}
  }return true
 }
 function rotate(){g.cap=(g.cap+1)%N;g.team=[];g.phase='team'}
@@ -222,7 +251,7 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('button');if(!el||el.disabled||e.detail>1&&['show','hide','send','jam','reviewNext'].includes(el.dataset.a))return;
  let act=el.dataset.a,old=g.phase;
  if(act.startsWith('cover')){
- const j=+act.slice(-1);covers[j]=(covers[j]+1)%5;
+ const j=+act.slice(-1);covers[j]=(covers[j]+1)%9;
  el.innerHTML=portrait(!!j,'',covers[j]);
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el.firstChild.animate([{transform:'perspective(600px) rotateY(88deg)'},{transform:'perspective(600px) rotateY(0deg)'}],{duration:320,easing:'ease-out'});return
  }
