@@ -1,5 +1,5 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eee3c9"><title>USA vs Messico · SwadyaSpace</title>
-<style>
+<link rel="preload" href="frontiera.webp" as="image"><style>
 *{box-sizing:border-box}body{margin:0;background:#090f17;color:#fff4df;font:16px/1.45 system-ui,sans-serif;--hot:#ff7654;--ice:#87e2d2;--line:#34404d}main{max-width:660px;margin:auto;padding:0 18px 40px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:66px}a{color:inherit;text-decoration:none;font-weight:720}button,input{font:inherit;color:inherit;min-width:0;background:#141e2a;border:1px solid var(--line);border-radius:14px;padding:13px 10px;width:100%;font-weight:680;cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere}button:active{transform:scale(.98)}button:disabled{opacity:.42;cursor:default}header button,.tiny{width:auto;border-radius:30px;font-size:14px;padding:10px 15px}button:hover:not(:disabled),button:focus-visible,input:focus{border-color:var(--ice)}.hero{position:relative;margin:0 -18px;overflow:hidden;height:clamp(210px,57vw,286px)}canvas{width:100%;height:100%}h1{position:absolute;left:18px;bottom:14%;font:1000 clamp(35px,10.5vw,68px)/.87 system-ui;letter-spacing:-.065em;margin:0;text-shadow:0 3px 22px #090f1766}h1 span{display:block;color:var(--hot)}h2{font-size:clamp(28px,7vw,40px);line-height:1.09;letter-spacing:-.04em;margin:14px 0;overflow-wrap:anywhere}h3{margin:22px 0 9px;font-size:17px}small,.tag{font:bold 12px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ice)}p{color:#b5c3cf;margin:8px 0 15px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.opt{text-align:left;padding:14px;font-size:17px}.opt span{display:block;font-size:13px;font-weight:450;color:#bac6d0;margin-top:3px}.on{border-color:var(--ice);background:#143235;color:#bcfff2}.on:after{content:" ✓";color:var(--ice)}.opt.on:after{display:none}.opt.on:before{content:"✓";float:right;color:var(--ice)}.go{background:var(--hot);color:#180f0d;border:none;margin-top:16px;padding:16px;font-size:18px}.box,details,dialog{background:#101924;border:1px solid #293645;border-radius:18px;padding:16px;margin-top:14px}summary{cursor:pointer;font-weight:650}details .grid{margin-top:12px}input{font-size:16px;cursor:text}dialog{margin:auto;color:inherit;width:min(94%,560px);max-height:88dvh}dialog::backdrop{background:#03070ede}.score{font-weight:800;font-size:18px;padding:10px 0}.red{color:var(--hot)}.ice{color:var(--ice)}.rail{display:flex;gap:5px;margin:10px 0 22px}.rail b{flex:1;background:#233041;text-align:center;padding:8px 0;border-radius:8px;font-size:14px}.rail .ok{background:var(--hot);color:#140a06}.rail .bad{background:#44516c}.rail .current{outline:2px solid var(--ice)}.secret{text-align:center;padding:45px 12px;background:radial-gradient(ellipse at top,#193740,transparent 70%);min-height:320px}.secret button{margin-top:18px}.secret h2{margin:28px 0}.log{border-top:1px solid var(--line);padding-top:12px;font-size:14px}table{width:100%;text-align:center;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #334053}#view{animation:appear .24s ease} @keyframes appear{from{opacity:.6;transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){#view{animation:none}}@media(min-width:700px){.hero{border-radius:22px}main{padding-top:20px}}.gap{margin-top:12px}.muted{color:#a6b9c9;font-size:14px}
 body{min-height:100vh;background-attachment:fixed;--ice:#7ce6d3;--hot:#ff6546;--line:#4b4037;background:radial-gradient(ellipse at 50% 0,#45261d,transparent 52vh),#110f10;color:#fff1d2;--gold:#ffce78}main{max-width:530px}header{height:56px}header a{font-size:14px}button,input,.box,details,dialog{background:#211e1d;border-color:#49423b;border-radius:12px}dialog input{background:#151312}p,.muted,.opt span{color:#c6bbb1}small{color:var(--gold)}h3{margin:14px 0 7px;font-size:15px}h2{font-family:Georgia,serif;letter-spacing:-.03em}.poster{height:clamp(210px,62vw,305px);display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;margin:3px 0 9px}.poster:before{content:'';position:absolute;inset:0 -16px;background:repeating-conic-gradient(from 6deg,#ffc15921 0 4deg,transparent 4deg 10deg);mask-image:radial-gradient(ellipse,black,transparent 72%);z-index:-1}
 .portrait,.back{position:relative;aspect-ratio:3/4;border-radius:15px;background:#1a1010;border:3px solid #f6c575;box-shadow:0 12px 24px #0009,inset 0 0 0 2px #32180e;overflow:hidden;isolation:isolate}
@@ -24,6 +24,21 @@ p,.muted,.opt span,.names span{color:#554b3b}small,h3{font:bold 13px/1.35 monosp
 .party{border-top:2px solid;border-bottom:1px solid #998c74;padding:12px 0}.teams b,.red{color:#a12716}.ice{color:#11554e}.step button{border:1.5px solid #252118;background:transparent}.names{padding:13px 0;border:none;border-bottom:1px solid #998c74;background:transparent;border-radius:0}.names i{color:#242018}
 .opt{background:transparent}.on,.opt.on{background:#23231e;border-color:#23231e;color:#fff1d2;box-shadow:none}.opt.on span,.on:before,.on:after,.opt.on:before{color:#f9e9c4}.go{background:#ad2c19;border:1px solid #711c0c;box-shadow:0 3px #641707;color:#fff3dd;font-size:18px;border-radius:4px}.back{color:#fff1d4;background:repeating-linear-gradient(45deg,#f8eaca22 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,#f8eaca22 0 1px,transparent 1px 7px),#173d38;outline:2px solid #f3e5c4;animation:none}.rail b{background:#d7c9aa;border-radius:3px}.rail .ok,.rail .bad{color:white}.rail .current{outline-color:#191714}.log,td,th{border-color:#95856d}.secret{background:none}.secret h2,.step b{font-family:Georgia,serif}.win,.face{margin-bottom:20px}.names span{padding-left:6px}button:disabled{opacity:.5}
 @media(max-width:365px){.poster{height:60vw}.portrait strong{font-size:13px}}
+main{padding-bottom:max(8px,env(safe-area-inset-bottom));padding-top:0}header{height:clamp(42px,7dvh,56px);margin:0}#view{animation:none}
+.score{padding:7px 0;font:bold 17px Georgia;letter-spacing:-.03em}.score span{display:flex;align-items:center;gap:6px}.score b{font:900 23px Georgia}.score i{height:clamp(32px,6.7dvh,54px);aspect-ratio:3/4;background:url(mesa-incisa.webp) left center/200% 100%;border-radius:4px;box-shadow:0 0 0 1px #211d15;transform:rotate(-4deg)}.score span:last-child i{background-position:right center;transform:rotate(4deg)}.score small{font-size:11px;letter-spacing:.03em}
+.rail{margin:2px 0 8px;gap:6px}.rail b{padding:4px 0;font-size:13px}.rail .current{outline-offset:1px}
+#view[data-phase=team]{height:calc(min(100dvh,870px) - clamp(42px,7dvh,56px) - max(10px,env(safe-area-inset-bottom)));display:flex;flex-direction:column;gap:clamp(4px,1dvh,10px)}
+.brief{border-top:1px solid #94876e;padding-top:clamp(6px,1.4dvh,14px)}.brief small{font-size:12px}.brief h2{font-size:clamp(21px,3.8dvh,29px);margin:8px 0 12px;line-height:1.16;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brief strong{color:#a12716}.brief .ice{font-size:13px;overflow-wrap:anywhere}
+.seats{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(5px,1.2dvh,11px);flex:1}
+.seats button{position:relative;padding:3px 6px;font-size:clamp(15px,2.4dvh,20px);min-height:40px;border-radius:6px;box-shadow:0 2px #ad9c7d;overflow:hidden}.seats button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.12}.seats button.on{background:#154c44;box-shadow:0 2px #0e312b;border-color:#0e312b}.seats .on:after{position:absolute;right:5px;top:1px;font-size:12px;color:#ffefba}
+.actions .go{margin:4px 0 8px;padding:clamp(9px,1.8dvh,15px)}.actions .row button,.history{border:0;background:none;text-decoration:underline;text-underline-offset:3px;padding:9px 0;font-size:14px}.refused{order:-0;margin:0;text-align:center;font-size:13px}.seats:has(button:nth-child(9)) button{font-size:15px}
+.face{animation:unfold .39s cubic-bezier(.16,.76,.25,1)}@keyframes unfold{from{transform:perspective(750px) rotateY(88deg) scale(.93)}to{transform:perspective(750px) rotateY(0)}}
+@media(max-height:730px){main{padding-inline:13px}.brief h2{margin:5px 0 8px}.score{padding:5px 0}.rail{margin-bottom:4px}.poster{height:min(55vw,28dvh)}.party{padding:6px 0}.names{padding:7px 0}h3{margin:9px 0 5px}.opt{padding:8px}.go{padding:10px;margin-top:12px}.secret .back,.secret .face,.win{width:min(44vw,25dvh);margin:10px auto}.secret h2,h2{font-size:23px;margin:8px 0}.secret p,p{margin:6px 0}.box{margin:6px 0;padding:9px}.box h3{text-transform:none;font:600 16px system-ui}.secret{padding:3px 0}.secret button:not(.back){margin-top:7px}}
+@media(max-height:610px){.seats{grid-template-columns:repeat(3,minmax(0,1fr))}.score i{height:30px}.brief small{font-size:10px}.rail b{padding:1px}.actions .row button{padding:6px 0}.brief h2{font-size:19px}.seats button{font-size:14px}.poster{height:24dvh}.opt span{display:none}.poster i{font-size:14px;width:32px;line-height:28px}.portrait strong{font-size:12px}.secret{font-size:14px}.score{font-size:15px}.brief{padding-top:4px}.opt{font-size:14px}}
+@media(orientation:landscape) and (max-height:510px){main{max-width:980px}#view[data-phase=team]{display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto auto 1fr auto;column-gap:18px}.seats{grid-area:1/2/5/3;grid-template-columns:repeat(3,1fr)}.actions{grid-area:4/1}.refused{position:absolute;right:180px;top:10px}.score small{display:none}.brief h2{margin:2px 0}.brief .row{font-size:13px}.actions .go{font-size:15px;padding:6px}.actions .row button{font-size:12px}.seats button{min-height:32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.poster .cover{height:94%;width:auto;aspect-ratio:3/4;border:none;background:none;padding:0;transform:rotate(-4deg);margin:0 1%}.poster .cover:nth-child(2){transform:rotate(4deg)}.poster .cover .portrait{height:100%;margin:0;transform:none}.poster i{pointer-events:none}.poster .cover:active{scale:.98}
+@media(min-height:731px) and (max-height:820px){.poster{height:min(63vw,32dvh)}.party{padding:7px 0}.names{padding:9px 0}}
 </style>
 <main><header><a href="index.html">‹ &nbsp;SwadyaSpace</a><div id="nav"></div></header><section id="view"></section></main><dialog id="modal"></dialog>
 <script>
@@ -40,12 +55,17 @@ function plan(){
  return [[a,1],[b,2],[b,1],[c,2],[b,M===2?1:2],[c,2],[c,M===2?1:2]]
 }
 const btn=(a,t,c='',off=false)=>'<button data-a="'+a+'" class="'+c+'" '+(off?'disabled':'')+'>'+t+'</button>',go=(a,t,d)=>btn(a,t,'go',d),grid=s=>'<div class="grid">'+s+'</div>',tag=t=>'<small>'+t+'</small>';
-function portrait(mx,variant=''){
- return '<div class="portrait '+(mx?'mx':'us')+' '+variant+'"><div class="print"></div><strong>'+(mx?'♠ &nbsp; MESSICO':'♥ &nbsp; USA')+'</strong></div>'
+function tile(mx,v){
+ return v?'style="background-image:url(frontiera.webp);background-size:400% 200%;background-position:'+((v-1)*100/3)+'% '+(mx?100:0)+'%"':''
 }
+function portrait(mx,variant='',v=0){
+ return '<div class="portrait '+(mx?'mx':'us')+' '+variant+'"><div class="print" '+tile(mx,v)+'></div><strong>'+(mx?'♠ &nbsp; MESSICO':'♥ &nbsp; USA')+'</strong></div>'
+}
+let covers=[0,0];
+function cover(side){return '<button class="cover" aria-label="Cambia ritratto '+(side?'Mexico':'USA')+'" data-a="cover'+side+'">'+portrait(!!side,'',covers[side])+'</button>'}
 function lobby(){
  const opt=(act,on,title,sub)=>btn(act,title+'<span>'+sub+'</span>','opt '+(on?'on':''));
- return '<div class="poster">'+portrait(false)+portrait(true)+'<i>VS</i></div>'+
+ return '<div class="poster">'+cover(0)+cover(1)+'<i>VS</i></div>'+
  '<div class="row party"><div><small>Giocatori</small><div class="teams"><b>♥ '+U+' USA</b> &nbsp; ♠ '+M+' Messico</div></div><div class="step">'+btn('minus','−','',N<=5)+'<b>'+N+'</b>'+btn('plus','+','',N>=12)+'</div></div>'+
  btn('names','<b>Nomi e posti</b><span>'+ (g.names.slice(0,N).some(x=>x.trim())?list(ids):'Numeri da 1 a '+N)+'</span><i>›</i>','names')+
  '<h3>Come giocate?</h3>'+grid(opt('phone',!g.cards,'Un telefono','Passa e scopri')+opt('cards',g.cards,'Con le carte','Mazzo da poker'))+
@@ -55,7 +75,7 @@ function secret(p,n,i){
  let check=p==='review',role=p!=='action',pos=check?review-1:g.cursor,j=role?pos:g.team[pos],black=g.spies.includes(j);
  let h='<div class="secret">'+tag((check?'Ripasso':role?'Ruoli':'Missione '+(i+1))+' · '+(pos+1)+' / '+(role?N:n));
  if(!privateView)return h+'<p>Passa il telefono a</p><h2>'+name(j)+'</h2><button class="back" data-a="show" aria-label="Scopri la carta"><em>★</em><b>?</b><em>★</em></button><p>Tocca la carta solo quando sei pronto.</p>'+go('show',role?'Scopri il ruolo':'Apri in privato')+(check?btn('reviewNext','Salta posto','gap')+btn('reviewEnd','Torna al tavolo','gap'):'')+'</div>';
- h+='<h2>'+name(j)+'</h2>'+portrait(black,'face')+'<b class="'+(black?'ice':'red')+'">'+(black?'Messicano · Nero':'Americano · Rosso')+'</b>';
+ h+='<h2>'+name(j)+'</h2>'+portrait(black,'face',g.faces?.[j]??0)+'<b class="'+(black?'ice':'red')+'">'+(black?'Messicano · Nero':'Americano · Rosso')+'</b>';
  if(black)h+='<p>Compagni · '+list(g.spies.filter(v=>v!==j))+'</p>';
  if(role)h+='<p>'+(black?'Puoi trasmettere oppure sabotare.':'Devi sempre trasmettere.')+'</p>'+go(check?'reviewNext':'hide','Copri e continua');
  else h+='<p>Sabotaggi necessari · '+plan()[i][1]+'</p>'+grid(btn('send','Trasmetti','on')+btn('jam','Sabota','',!black));
@@ -64,6 +84,7 @@ function secret(p,n,i){
 function save(){try{localStorage.setItem(pref,JSON.stringify({names:g.names,num:g.num,cards:g.cards,short:g.short}));sessionStorage.setItem(key,JSON.stringify(g))}catch{storageOK=false}}
 function popup(html){$('modal').innerHTML=html+go('close','Chiudi');$('modal').showModal();$('modal').scrollTop=0}
 function guide(){popup('<h2>USA vs Messico</h2><p>In '+N+' al tavolo. I '+U+' americani (carte rosse) vogliono trasmettere il segnale. I '+M+' messicani (carte nere) cercano di interromperlo. Solo i messicani conoscono i compagni.</p><h3>Al tavolo</h3><p>Sedetevi in ordine di elenco. La stella indica il capitano. Il capitano propone una squadra e può includersi. Discutete, poi tutti votano insieme col pollice. Servono '+Q+' sì. A ogni proposta il comando passa a sinistra. Cinque rifiuti di fila danno la vittoria ai messicani.</p><p>Solo la squadra agisce in segreto. Gli americani trasmettono sempre. I messicani possono trasmettere o sabotare. Se i sabotaggi raggiungono la soglia, punto ai messicani. Altrimenti punto agli americani.</p>'+(g.short?'<h3>Tabellone breve</h3><p>Tre punti per vincere. Dopo ogni missione fallita, il capitano uscente perde il collegamento per una missione. Vota e discute, ma resta fuori squadra.</p>':'<h3>Variante lunga · 4 punti</h3><p>Opzione Radio silenziosa – dopo un sabotaggio riuscito, il capitano uscente può mettere fuori squadra una persona per la missione successiva. Può ancora parlare, votare e fare il capitano. Applicatela a voce se siete tutti d’accordo.</p>')+'<table><tr><th>Missione</th><th>In squadra</th><th>Sabotaggi</th></tr>'+plan().map(([n,k],i)=>'<tr><td>'+(i+1)+'</td><td>'+n+'</td><td>'+k+'</td></tr>').join('')+'</table><h3>Con le carte</h3><p>Distribuite '+U+' rosse (americani) e '+M+' nere (messicani) coperte. A occhi chiusi, solo i messicani si guardano. Per la missione date a ciascun partecipante una rossa e una nera extra. Giocatene una coperta e scartate l’altra coperta. Mescolate separatamente prima di scoprire solo le giocate.</p><h3>Un telefono</h3><p>Passatelo alla persona indicata. Tenete lo schermo privato. Ruoli e partita restano nella sessione della scheda e sono accessibili a chi la ispeziona. Chiudendo la scheda potreste perdere la partita.</p>')}
+function historyView(){popup('<h2>Registro</h2>'+g.votes.map(v=>'<p class="log"><b>M'+v.m+' · '+name(v.cap)+'</b><br>'+list(v.team)+'<br>'+(v.rejected?'Respinta':g.log[v.m-1]?'Sabotaggi · '+g.log[v.m-1].count+' / soglia '+g.log[v.m-1].threshold:'Approvata')+'</p>').reverse().join(''))}
 function render(){
  sync();save();let p=review?'review':g.phase,h='',l=g.log||[],i=l.length,a=l.filter(e=>e.ok).length,b=i-a,goal=g.short?3:4,[n,k]=plan()[i]||[],t=g.team||[],spy=j=>g.spies.includes(j);
  $('nav').innerHTML=(p==='home'?'':btn('exit','Esci','tiny'))+' '+btn('help','Regole','tiny');
@@ -73,36 +94,54 @@ function render(){
  else if(p==='roles'||p==='action'||p==='review'){
  h=secret(p,n,i);
  }else{
- h='<div class="row score"><span class="red">USA &nbsp;'+a+'</span>'+tag('A '+goal+' punti')+'<span>'+b+' &nbsp; Messico</span></div><div class="rail">'+plan().map((_,j)=>'<b class="'+(j<i?l[j].ok?'ok':'bad':j===i&&p!=='end'&&p!=='result'?'current':'')+'">'+(j<i?l[j].ok?'US':'MX':j+1)+'</b>').join('')+'</div>';
+ h='<div class="row score"><span class="red"><i '+tile(false,i%5)+'></i>USA <b>'+a+'</b></span>'+tag('A '+goal+' punti')+'<span><b>'+b+'</b> Mexico<i '+tile(true,i%5)+'></i></span></div><div class="rail">'+plan().map((_,j)=>'<b class="'+(j<i?l[j].ok?'ok':'bad':j===i&&p!=='end'&&p!=='result'?'current':'')+'">'+(j<i?l[j].ok?'US':'MX':j+1)+'</b>').join('')+'</div>';
  if(p==='team'||p==='vote'||p==='count'){
- h+=tag('Missione '+(i+1)+' / '+plan().length)+'<h2>Capitano · '+name(g.cap)+'</h2><p>'+n+' in squadra &nbsp;·&nbsp; '+k+' '+(k===1?'sabotaggio':'sabotaggi')+' per bloccare</p>';
+ if(p!=='team')h+=tag('Missione '+(i+1)+' / '+plan().length)+'<h2>Capitano · '+name(g.cap)+'</h2><p>'+n+' in squadra &nbsp;·&nbsp; '+k+' '+(k===1?'sabotaggio':'sabotaggi')+' per bloccare</p>';
  const last=g.votes.filter(v=>!v.rejected).at(-1),blocked=g.short&&i&& !l[i-1].ok&&p==='team'?last.cap:-1;
- if(blocked!==-1)h+='<p class="ice">Fuori frequenza · '+name(blocked)+' vota ma resta fuori squadra per questa missione.</p>';
- if(p==='team')h+='<div class="row"><b>Scegli la squadra</b><span>'+t.length+' / '+n+'</span></div><div class="gap">'+grid(ids.map(j=>btn('pick'+j,(j===g.cap?'★ ':'')+name(j),t.includes(j)?'on':'',j===blocked||t.length===n&&!t.includes(j))).join(''))+'</div>'+go('propose','Proponi squadra',t.length!==n)+(i===0&&!g.reject?btn('capt','Cambia primo capitano','gap'):'');
+ if(p==='team'){
+ h+='<div class="brief"><div class="row">'+tag('Missione '+(i+1)+' / '+plan().length)+tag(k+' '+(k===1?'sabotaggio':'sabotaggi'))+'</div><h2>★ Capitano · '+name(g.cap)+'</h2>'+
+ (blocked!==-1?'<div class="ice">Fuori squadra · '+name(blocked)+'</div>':'')+
+ '<div class="row"><b>Scegli la squadra</b><strong>'+t.length+' / '+n+'</strong></div></div>'+
+ '<div class="seats" style="--cols:'+(N<=8?2:3)+'">'+ids.map(j=>btn('pick'+j,'<span>'+(j===g.cap?'★ ':'')+name(j)+'</span>',t.includes(j)?'on':'',j===blocked||t.length===n&&!t.includes(j))).join('')+'</div>'+
+ '<div class="actions">'+go('propose','Proponi squadra &nbsp; →',t.length!==n)+'<div class="row">'+(i===0&&!g.reject?btn('capt','Cambia capitano'):btn('history','Registro'))+(!g.cards?btn('review','Rivedi ruolo'):'')+'</div></div>';
+ }
  else h+='<div class="box">'+tag('Squadra')+'<h3>'+list(t)+'</h3></div>';
  if(p==='vote')h+='<h2>Alzate i pollici</h2><p>Votate tutti insieme. Con '+(Q-1)+' sì la proposta è respinta. Al quinto rifiuto consecutivo vincono i messicani.</p>'+go('yes','Approvata · '+Q+'–'+N+' sì')+btn('no','Respinta · 0–'+(Q-1)+' sì','gap')+btn('edit','Modifica squadra','gap');
  if(p==='count')h+='<h3>Quante carte nere?</h3><p>Ognuno in squadra riceve una rossa e una nera extra. Giocate una carta coperta, scartate l’altra coperta. Mescolate le giocate prima di girarle.</p>'+grid(ids.slice(0,Math.min(M,n)+1).map(j=>btn('num'+j,j+(j===1?' nera':' nere'),g.count===j?'on':'')).join(''))+go('record','Conferma esito',g.count==null);
- if(g.reject&&p!=='count')h+='<p>Proposte respinte di fila · '+g.reject+' / 5</p>';
+ if(g.reject&&p!=='count')h+='<p class="refused">Rifiuti di fila · '+g.reject+' / 5</p>';
  }
  if(p==='reveal')h+='<h2>Segnale ricevuto</h2><p>Rimetti il telefono al centro del tavolo.</p>'+go('record','Rivela il risultato');
- if(p==='result'){let e=l[i-1];h+=portrait(!e.ok,'win')+tag('Missione '+i)+'<h2>'+(e.ok?'Segnale trasmesso':'Segnale interrotto')+'</h2><p>Sabotaggi trovati · '+e.count+' su '+e.size+' carte. Soglia · '+e.threshold+'</p>'+go('next',Math.max(a,b)>=goal?'Mostra vincitori':'Missione '+(i+1)+' →')}
- if(p==='end')h+=portrait(a<goal,'win')+tag('Fine partita')+'<h2>Vincono '+(a>=goal?'gli americani':'i messicani')+'!</h2>'+(g.reject===5?'<p>Cinque squadre respinte di fila.</p>':'')+'<p>'+(g.cards?'Ora scoprite le carte ruolo.':'Messicani · '+list(g.spies))+'</p>'+go('start','Rivincita con gli stessi nomi')+btn('reset','Nuova configurazione','gap');
- if(p==='team'&&!g.cards)h+=btn('review','Rivedi il ruolo · giro privato','gap');
- if(l.length||g.votes.length)h+='<details><summary>Registro della partita</summary>'+g.votes.map(v=>'<p class="log"><b>M'+v.m+' · '+name(v.cap)+'</b><br>'+list(v.team)+'<br>'+(v.rejected?'Respinta':l[v.m-1]?'Sabotaggi · '+l[v.m-1].count+' / soglia '+l[v.m-1].threshold:'Approvata')+'</p>').join('')+'</details>';
+ if(p==='result'){let e=l[i-1];h+=portrait(!e.ok,'win',i%5)+tag('Missione '+i)+'<h2>'+(e.ok?'Segnale trasmesso':'Segnale interrotto')+'</h2><p>Sabotaggi trovati · '+e.count+' su '+e.size+' carte. Soglia · '+e.threshold+'</p>'+go('next',Math.max(a,b)>=goal?'Mostra vincitori':'Missione '+(i+1)+' →')}
+ if(p==='end')h+=portrait(a<goal,'win',(i+1)%5)+tag('Fine partita')+'<h2>Vincono '+(a>=goal?'gli americani':'i messicani')+'!</h2>'+(g.reject===5?'<p>Cinque squadre respinte di fila.</p>':'')+'<p>'+(g.cards?'Ora scoprite le carte ruolo.':'Messicani · '+list(g.spies))+'</p>'+go('start','Rivincita con gli stessi nomi')+btn('reset','Nuova configurazione','gap');
+ if(p!=='team'&&p!=='reveal'&&g.votes.length)h+=btn('history','Registro','history');
+
  }
- $('view').innerHTML=h+(storageOK?'':'<p>Salvataggio non disponibile. Tieni aperta la pagina.</p>');$('view').dataset.phase=p
+ const view=$('view'),prev=view.dataset.phase;
+ if(prev==='home'&&p==='home')view.classList.add('still');else view.classList.remove('still');
+ view.innerHTML=h+(storageOK?'':'<p>Salvataggio non disponibile. Tieni aperta la pagina.</p>');view.dataset.phase=p;
+ if(prev!==p&&prev&&!privateView&&!matchMedia('(prefers-reduced-motion: reduce)').matches)view.animate([{opacity:.55,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:190,easing:'ease-out'});
+ if(p==='team')view.querySelectorAll('.seats button').forEach((el,j)=>{el.setAttribute('aria-pressed',t.includes(j));el.title=el.textContent});
+ if(p==='home'&&prev==='home')view.querySelectorAll('.poster *').forEach(el=>el.style.animation='none')
 }
 function random(n){return Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*n)}
 function begin(){
  const labels=ids.map(j=>name(j).toLowerCase());if(new Set(labels).size!==N){popup('<p>Usate nomi diversi per riconoscervi.</p>');return false}
- let pool=ids.slice();Object.assign(g,{phase:g.cards?'prepare':'roles',cap:random(N),spies:g.cards?[]:ids.slice(0,M).map(()=>pool.splice(random(pool.length),1)[0]),cursor:0,log:[],votes:[],team:[],reject:0,count:null});return true
+ let pool=ids.slice();Object.assign(g,{phase:g.cards?'prepare':'roles',cap:random(N),spies:g.cards?[]:ids.slice(0,M).map(()=>pool.splice(random(pool.length),1)[0]),cursor:0,log:[],votes:[],team:[],reject:0,count:null});
+ g.faces=[];for(const black of [true,false]){
+ let deck=[];for(const j of ids.filter(v=>g.spies.includes(v)===black)){if(!deck.length)deck=[0,1,2,3,4];g.faces[j]=deck.splice(random(deck.length),1)[0]}
+ }return true
 }
 function rotate(){g.cap=(g.cap+1)%N;g.team=[];g.phase='team'}
 $('modal').addEventListener('close',render);document.addEventListener('input',e=>{if(e.target.dataset.i!=null){g.names[e.target.dataset.i]=e.target.value;save()}});
 document.addEventListener('click',e=>{
- const el=e.target.closest('button');if(!el||el.disabled||e.detail>1)return;
+ const el=e.target.closest('button');if(!el||el.disabled||e.detail>1&&['show','hide','send','jam','reviewNext'].includes(el.dataset.a))return;
  let act=el.dataset.a,old=g.phase;
- if(act==='help'){conceal();return guide()}
+ if(act.startsWith('cover')){
+ const j=+act.slice(-1);covers[j]=(covers[j]+1)%5;
+ el.innerHTML=portrait(!!j,'',covers[j]);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el.firstChild.animate([{transform:'perspective(600px) rotateY(88deg)'},{transform:'perspective(600px) rotateY(0deg)'}],{duration:320,easing:'ease-out'});return
+ }
+ if(act==='history')return historyView();if(act==='help'){conceal();return guide()}
  if(act==='exit')conceal();if(act==='exit')return popup('<h2>Interrompere la partita?</h2><p>Perderai i risultati. I nomi rimarranno pronti per la prossima partita.</p>'+btn('reset','Termina partita'));
  if(act==='close'){$('modal').close();return}
  privateView=false;
@@ -132,7 +171,7 @@ document.addEventListener('click',e=>{
  case 'next':rotate();if([true,false].some(x=>g.log.filter(e=>e.ok===x).length>=(g.short?3:4)))g.phase='end';break;
  default:if(act.startsWith('pick')){let j=+act.slice(4);g.team=g.team.includes(j)?g.team.filter(v=>v!==j):[...g.team,j].sort((a,b)=>a-b)}else if(act.startsWith('num'))g.count=+act.slice(3)
  }
- render();if(act.startsWith('review')||g.phase!==old||act==='show'||act==='hide'||act==='send'||act==='jam')window.scrollTo(0,0)
+ render();if(act.startsWith('pick')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('[data-a="'+act+'"]').animate([{transform:'scale(.94)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],{duration:190});if(act.startsWith('review')||g.phase!==old||act==='show'||act==='hide'||act==='send'||act==='jam')window.scrollTo(0,0)
 });
 function conceal(){if(privateView){privateView=false;render()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)conceal()});window.addEventListener('pagehide',conceal);render();
