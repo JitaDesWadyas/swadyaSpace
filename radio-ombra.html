@@ -80,6 +80,7 @@ dialog[open]:has(.roster){position:fixed;inset:auto 0;top:var(--rosterTop,50dvh)
 .choices span{font-size:clamp(12px,3.3vw,14px);font-weight:550}
 .choices button:disabled{filter:grayscale(1);opacity:.54}
 .choices button:active:not(:disabled){scale:.96}
+.opt:disabled span{display:block}.seats:has(button:nth-child(13)){gap:clamp(4px,.9dvh,8px)}.seats:has(button:nth-child(13)) button{min-height:36px;font-size:clamp(14px,2.1dvh,16px)}
 #view[data-phase=action] .face{width:min(43vw,24dvh,200px);margin:10px auto}
 #view[data-phase=action] p{font-size:14px;margin:7px 0}
 #view[data-phase=action] h2{margin:8px 0;font-size:clamp(22px,4dvh,32px)}
@@ -129,14 +130,17 @@ main{background:linear-gradient(90deg,transparent,#eee3c97a 16% 84%,transparent)
 @keyframes fan{from{opacity:0;transform:translateY(15px) rotate(0deg) scale(.8)}}.rosterWin i.us{background-position:left center}.losers{font-size:14px}#view[data-phase=end] .rosterWin span{font-size:14px}.flock{animation-delay:-4s}@media(max-height:700px){.rosterWin i{height:25px;width:21px}} </style>
 <main><header><a href="index.html">‹ &nbsp;SwadyaSpace</a><div id="nav"></div></header><section id="view"></section></main><dialog id="modal"></dialog>
 <script>
-const $=id=>document.getElementById(id),key='radio-ombra-1',pref='mesa-prefs',fresh=()=>({phase:'home',names:Array(12).fill(''),cards:false,short:false,num:8});
+const $=id=>document.getElementById(id),key='radio-ombra-1',pref='mesa-prefs',fresh=()=>({phase:'home',names:Array(15).fill(''),cards:false,short:false,num:8});
 let g=fresh(),privateView=false,storageOK=true,ids=[],N,M,U,Q,review=false;
 try{g={...g,...JSON.parse(localStorage.getItem(pref)),...JSON.parse(sessionStorage.getItem(key))}}catch{storageOK=false}
-while(g.names.length<12)g.names.push('');
-function sync(){N=g.num;ids=Array.from({length:N},(_,i)=>i);M=N<=6?2:N<=9?3:4;U=N-M;Q=Math.floor(N/2)+1}
+while(g.names.length<15)g.names.push('');
+function sync(){N=g.num;ids=Array.from({length:N},(_,i)=>i);M=N<=6?2:N<=9?3:N<=13?4:5;U=N-M;Q=Math.floor(N/2)+1;if(N>12)g.short=false}
 sync();
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),name=i=>esc(g.names[i].trim()||'#'+(i+1)),list=a=>a.map(name).join(' · ');
+// Extended large-table balance: thresholds chosen with simulated random and strategic captains/votes.
+const largePlans={"13":[[3,1],[4,2],[5,2],[6,2],[6,3],[7,3],[7,3]],"14":[[3,2],[4,2],[5,2],[6,3],[6,3],[6,3],[7,3]],"15":[[4,2],[5,2],[5,2],[6,3],[6,3],[7,3],[7,3]]};
 function plan(){
+ if(N>12)return largePlans[N];
  const a=Math.ceil(N/3),b=Math.min(U,Math.floor(N/2)),c=Math.min(U,b+1);
  if(g.short)return [[a,1],[b,1],[b,1],[c,2],[c,1]];
  return [[a,1],[b,2],[b,1],[c,2],[b,M===2?1:2],[c,2],[c,M===2?1:2]]
@@ -151,12 +155,12 @@ function portrait(mx,variant='',v=0){
 let covers=[0,0];
 function cover(side){return '<button class="cover" aria-label="Cambia ritratto '+(side?'Mexico':'USA')+'" data-a="cover'+side+'">'+portrait(!!side,'',covers[side])+'</button>'}
 function lobby(){
- const opt=(act,on,title,sub)=>btn(act,title+'<span>'+sub+'</span>','opt '+(on?'on':''));
+ const opt=(act,on,title,sub,off=false)=>btn(act,title+'<span>'+sub+'</span>','opt '+(on?'on':''),off);
  return '<div class="poster">'+scenery+cover(0)+cover(1)+'<i>VS</i></div>'+
- '<div class="row party"><div><small>Giocatori</small><div class="teams"><b>♥ '+U+' USA</b> &nbsp; ♠ '+M+' Messico</div></div><div class="step">'+btn('minus','−','',N<=5)+'<b>'+N+'</b>'+btn('plus','+','',N>=12)+'</div></div>'+
+ '<div class="row party"><div><small>Giocatori</small><div class="teams"><b>♥ '+U+' USA</b> &nbsp; ♠ '+M+' Messico</div></div><div class="step">'+btn('minus','−','',N<=5)+'<b>'+N+'</b>'+btn('plus','+','',N>=15)+'</div></div>'+
  btn('names','<b>Nomi e posti</b><span>'+ (g.names.slice(0,N).some(x=>x.trim())?list(ids):'Numeri da 1 a '+N)+'</span><i>›</i>','names')+
  '<h3>Come giocate?</h3>'+grid(opt('phone',!g.cards,'Un telefono','Passa e scopri')+opt('cards',g.cards,'Con le carte','Mazzo da poker'))+
- '<h3>Modalità</h3>'+grid(opt('short',g.short,N===8?'Originale':'Breve','5 missioni · 3 punti')+opt('long',!g.short,'Estesa','7 missioni · 4 punti'))+go('start','Inizia partita &nbsp; →')
+ '<h3>Modalità</h3>'+grid(opt('short',g.short,N===8?'Originale':'Breve',N>12?'Solo fino a 12 giocatori':'5 missioni · 3 punti',N>12)+opt('long',!g.short,'Estesa','7 missioni · 4 punti'))+go('start','Inizia partita &nbsp; →')
 }
 function secret(p,n,i){
  let check=p==='review',role=p!=='action',pos=check?review-1:g.cursor,j=role?pos:g.team[pos],black=g.spies.includes(j);
@@ -211,9 +215,9 @@ function guide(){
  const start=faction(false,U,'americani','Carte rosse. Aiutano sempre la squadra.')+faction(true,M,'messicani','Carte nere. Si conoscono tra loro e possono aiutare la squadra o sabotare.')+
  (g.cards?'<h3>Preparate il mazzo</h3>Distribuite '+U+' rosse e '+M+' nere coperte. Tutti chiudono gli occhi. Solo i messicani li aprono per riconoscersi e poi li richiudono.':'<h3>Passate il telefono</h3>Seguite i posti in ordine. Guardate la carta in privato e copritela prima di passare il telefono. I messicani vedono anche i compagni.<p class="muted">I ruoli restano nella scheda e sono visibili a chi la ispeziona. Chiudendola potreste perdere la partita.</p>');
  const turn='<h3>★ Il capitano propone</h3>Può scegliere chiunque, anche sé stesso e chi è appena andato in missione. Il comando passa a sinistra dopo ogni proposta.<h3>Votate tutti insieme</h3>Alzate o abbassate il pollice. Serve la maggioranza.'+
- '<div class="ballot"><b>'+Q+' sì su '+N+' · passa</b><div>'+ids.map(j=>(j<Q?'<i>✓':'<i style="background:#8c3523">×')+'</i>').join('')+'</div><span>Con '+(Q-1)+' sì si cambia capitano.</span></div>Al quinto rifiuto consecutivo vincono i messicani.<h3>Agisce solo la squadra</h3>'+
+ '<div class="ballot"><b>'+Q+' sì su '+N+' · passa</b><div>'+ids.map(j=>(j<Q?'<i>✓':'<i style="background:#8c3523">×')+'</i>').join('')+'</div><span>Con al massimo '+(Q-1)+' sì si cambia capitano.</span></div>Al quinto rifiuto consecutivo vincono i messicani.<h3>Agisce solo la squadra</h3>'+
  (g.cards?'Ognuno riceve una rossa e una nera extra. Giocate una carta coperta e scartate l’altra coperta. Mescolate separatamente e rivelate solo le giocate.':'Passate il telefono ai giocatori indicati. Ciascuno sceglie in segreto. Alla fine mostrate il risultato a tutti.');
- const missions='<p>Se raggiungete la soglia di sabotaggi, il punto va al Messico. Altrimenti va agli USA.</p><table><thead><tr><th>Missione</th><th>In squadra</th><th>Sabotaggi</th></tr></thead><tbody>'+plan().map(([n,k],i)=>'<tr class="'+(k===2?'double':'')+'"><td>'+(i+1)+'</td><td>'+n+'</td><td><b>'+k+' ♠</b></td></tr>').join('')+'</tbody></table><div class="example"><b>Servono due sabotaggi?</b><br>Una sola carta nera lascia il punto agli USA. Con due o più vince il Messico.</div>';
+ const missions='<p>Se raggiungete la soglia di sabotaggi, il punto va al Messico. Altrimenti va agli USA.</p><table><thead><tr><th>Missione</th><th>In squadra</th><th>Sabotaggi</th></tr></thead><tbody>'+plan().map(([n,k],i)=>'<tr class="'+(k>1?'double':'')+'"><td>'+(i+1)+'</td><td>'+n+'</td><td><b>'+k+' ♠</b></td></tr>').join('')+'</tbody></table><div class="example"><b>Come funziona la soglia?</b><br>Se servono 2 sabotaggi, 1 non basta. Se ne servono 3, anche 2 lasciano il punto agli USA. Raggiunta la soglia, vince il Messico.</div>';
  popup('<button aria-label="Chiudi regole" class="ruleX" data-a="close">×</button><div class="rules"><small>'+title+' · '+N+' giocatori</small><h2>Vince chi arriva a '+goal+'</h2>'+tabbar+panel(0,start)+panel(1,turn)+panel(2,missions)+'</div>')
 }
 function historyView(){popup('<h2>Registro</h2>'+g.votes.map(v=>'<p class="log"><b>M'+v.m+' · '+name(v.cap)+'</b><br>'+list(v.team)+'<br>'+(v.rejected?'Respinta':g.log[v.m-1]?'Sabotaggi · '+g.log[v.m-1].count+' / soglia '+g.log[v.m-1].threshold:'Approvata')+'</p>').reverse().join(''))}
@@ -266,7 +270,7 @@ function render(){
  '<div class="actions">'+go('propose','Proponi squadra &nbsp; →',t.length!==n)+'<div class="row">'+(i===0&&!g.reject?btn('capt','Cambia capitano'):btn('history','Registro'))+(!g.cards?btn('review','Rivedi ruolo'):'')+'</div></div>';
  }
  else h+='<div class="box">'+tag('Squadra')+'<h3>'+list(t)+'</h3></div>';
- if(p==='vote')h+='<h2>Alzate i pollici</h2><p>Votate tutti insieme. Con '+(Q-1)+' sì la proposta è respinta. Al quinto rifiuto consecutivo vincono i messicani.</p>'+go('yes','Approvata · '+Q+'–'+N+' sì')+btn('no','Respinta · 0–'+(Q-1)+' sì','gap')+btn('edit','Modifica squadra','gap');
+ if(p==='vote')h+='<h2>Alzate i pollici</h2><p>Votate tutti insieme. Con al massimo '+(Q-1)+' sì la proposta è respinta. Al quinto rifiuto consecutivo vincono i messicani.</p>'+go('yes','Approvata · '+Q+'–'+N+' sì')+btn('no','Respinta · 0–'+(Q-1)+' sì','gap')+btn('edit','Modifica squadra','gap');
  if(p==='count')h+='<h3>Quante carte nere?</h3><p>Giocate una carta coperta a testa. Mescolate le giocate e contate le nere.</p>'+grid(ids.slice(0,Math.min(M,n)+1).map(j=>btn('num'+j,j+' ♠',g.count===j?'on':'')).join(''))+go('record','Conferma esito',g.count==null);
  if(g.reject&&p!=='count')h+='<p class="refused">Rifiuti di fila · '+g.reject+' / 5</p>';
  }
@@ -306,7 +310,7 @@ document.addEventListener('click',e=>{
  if(act==='close'){$('modal').close();return}
  privateView=false;
  switch(act){
- case 'plus':g.num=Math.min(12,N+1);break;
+ case 'plus':g.num=Math.min(15,N+1);break;
  case 'minus':g.num=Math.max(5,N-1);break;
  case 'names':openRoster();return;
  case 'clear':g.names.fill('');$('modal').close();break;
@@ -315,7 +319,7 @@ document.addEventListener('click',e=>{
  case 'reviewEnd':review=false;break;
  case 'reset':review=false;$('modal').close();g={...fresh(),num:N,names:g.names,cards:g.cards,short:g.short};break;
  case 'cards':case 'phone':g.cards=act==='cards';break;
- case 'long':case 'short':g.short=act==='short';break;
+ case 'long':case 'short':g.short=act==='short'&&N<=12;break;
  case 'start':if(!begin())return;break;
  case 'ready':case 'edit':g.phase='team';break;
  case 'show':privateView=true;break;
