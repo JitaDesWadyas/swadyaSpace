@@ -127,7 +127,37 @@ main{background:linear-gradient(90deg,transparent,#eee3c97a 16% 84%,transparent)
 @keyframes dust{0%{opacity:0;transform:translate(-20px,12px)}30%{opacity:.9}100%{opacity:0;transform:translate(76px,-30px)}}
 @keyframes sealIn{from{opacity:0;transform:scale(1.42) rotate(-17deg)}}
 @keyframes tally{from{opacity:0;transform:perspective(400px) rotateY(90deg)}}
-@keyframes fan{from{opacity:0;transform:translateY(15px) rotate(0deg) scale(.8)}}.rosterWin i.us{background-position:left center}.losers{font-size:14px}#view[data-phase=end] .rosterWin span{font-size:14px}.flock{animation-delay:-4s}@media(max-height:700px){.rosterWin i{height:25px;width:21px}} </style>
+@keyframes fan{from{opacity:0;transform:translateY(15px) rotate(0deg) scale(.8)}}.rosterWin i.us{background-position:left center}.losers{font-size:14px}#view[data-phase=end] .rosterWin span{font-size:14px}.flock{animation-delay:-4s}@media(max-height:700px){.rosterWin i{height:25px;width:21px}}
+/* Public mission history, kept separate from secret roles/actions. */
+header #nav{display:flex;align-items:center;gap:2px;white-space:nowrap;flex-shrink:0}
+header #nav button{padding:7px 5px}
+header #nav .historyNav{border:1.5px solid #28564d;background:#e6e3ca;color:#164b43;border-radius:4px;text-decoration:none;padding:6px 8px;font-weight:800}
+@media(max-width:350px){header a{font-size:12px}header #nav{gap:0}header #nav button{font-size:13px;padding:6px 4px}header #nav .historyNav{padding:5px}}
+dialog[open]:has(.historyHead){padding:0;max-height:min(90dvh,720px);border-radius:8px;display:flex;flex-direction:column;overflow:hidden}
+.historyHead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 15px 11px;background:#eee3c9;border-bottom:2px solid #30291e}
+.historyHead h2{margin:0;font-size:clamp(23px,6.6vw,32px)}
+.historyHead button{flex:none;width:auto;padding:7px 10px;font-size:14px}
+.historyBody{overflow:auto;overscroll-behavior:contain;padding:12px 14px 16px}
+.historyBody .emptyHistory{margin:3px 0;padding:16px 10px;text-align:center;color:#554b3b}
+.historyScore{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 10px;background:#e7d8b7;border-radius:4px;font-weight:750;margin-bottom:12px}
+.historyScore .hsUS{color:#922b1e}.historyScore .hsMX{color:#16574c}
+.historyMission{background:#fff5df;border:1px solid #a48f68;border-left:5px solid #a48f68;border-radius:5px;margin:0 0 9px;padding:10px 11px}
+.historyMission.us{border-left-color:#a12716}.historyMission.mx{border-left-color:#155a50}
+.historyMission:last-child{margin-bottom:0}
+.historyTitle{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.historyTitle h3{margin:0;font-size:15px;letter-spacing:0;color:#33281f}
+.historyBadge{font-size:12px;font-weight:850;white-space:nowrap;background:#e3d6b7;color:#423824;padding:4px 7px;border-radius:3px}
+.historyBadge.us{background:#a12716;color:#fff4db}.historyBadge.mx{background:#174d46;color:#fff4db}
+.historyCaptain{font-size:14px;margin:7px 0 5px;color:#62513a}
+.historyTeam{display:flex;flex-wrap:wrap;gap:4px}
+.historyTeam span{font-size:14px;font-weight:700;line-height:1.25;color:#30281c;background:#eadcbc;border:1px solid #c5b18a;padding:4px 7px;border-radius:4px;overflow-wrap:anywhere;max-width:100%}
+.historyOutcome{display:flex;align-items:baseline;gap:6px;margin:9px 0 0;color:#413629;font-size:14px}
+.historyOutcome b{font:900 23px/1 Georgia,serif;color:#33281f}
+.historyRejects{margin:8px 0 0;background:none;border:0;border-top:1px dashed #b5a27e;border-radius:0;padding:7px 0 0}
+.historyRejects summary{font-size:14px;font-weight:700;color:#70503a;cursor:pointer}
+.historyRejects .historyProposal{margin:7px 0 0;padding:6px 0 0;border-top:1px solid #e1d3b3;font-size:14px}
+.historyRejects .historyCaptain{margin:0 0 4px}
+ </style>
 <main><header><a href="index.html">‹ &nbsp;SwadyaSpace</a><div id="nav"></div></header><section id="view"></section></main><dialog id="modal"></dialog>
 <script>
 const $=id=>document.getElementById(id),key='radio-ombra-1',pref='mesa-prefs',fresh=()=>({phase:'home',names:Array(15).fill(''),cards:false,short:false,num:8});
@@ -220,7 +250,26 @@ function guide(){
  const missions='<p>Se raggiungete la soglia di sabotaggi, il punto va al Messico. Altrimenti va agli USA.</p><table><thead><tr><th>Missione</th><th>In squadra</th><th>Sabotaggi</th></tr></thead><tbody>'+plan().map(([n,k],i)=>'<tr class="'+(k>1?'double':'')+'"><td>'+(i+1)+'</td><td>'+n+'</td><td><b>'+k+' ♠</b></td></tr>').join('')+'</tbody></table><div class="example"><b>Come funziona la soglia?</b><br>Se servono 2 sabotaggi, 1 non basta. Se ne servono 3, anche 2 lasciano il punto agli USA. Raggiunta la soglia, vince il Messico.</div>';
  popup('<button aria-label="Chiudi regole" class="ruleX" data-a="close">×</button><div class="rules"><small>'+title+' · '+N+' giocatori</small><h2>Vince chi arriva a '+goal+'</h2>'+tabbar+panel(0,start)+panel(1,turn)+panel(2,missions)+'</div>')
 }
-function historyView(){popup('<h2>Registro</h2>'+g.votes.map(v=>'<p class="log"><b>M'+v.m+' · '+name(v.cap)+'</b><br>'+list(v.team)+'<br>'+(v.rejected?'Respinta':g.log[v.m-1]?'Sabotaggi · '+g.log[v.m-1].count+' / soglia '+g.log[v.m-1].threshold:'Approvata')+'</p>').reverse().join(''))}
+function historyView(){
+ const d=$('modal'),log=g.log||[],votes=g.votes||[],us=log.filter(e=>e.ok).length,mx=log.length-us;
+ const grouped=new Map();
+ for(const v of votes){if(!grouped.has(v.m))grouped.set(v.m,[]);grouped.get(v.m).push(v)}
+ for(let i=0;i<log.length;i++){if(!grouped.has(i+1))grouped.set(i+1,[])}
+ const team=players=>'<div class="historyTeam">'+players.map(j=>'<span>'+name(j)+'</span>').join('')+'</div>';
+ const captain=v=>'<p class="historyCaptain">★ Capitano · <b>'+name(v.cap)+'</b></p>';
+ const cards=Array.from(grouped.keys()).sort((a,b)=>b-a).map(m=>{
+  const proposals=grouped.get(m),accepted=proposals.find(v=>!v.rejected),rejected=proposals.filter(v=>v.rejected),result=log[m-1];
+  const side=result?(result.ok?'us':'mx'):'',status=result?(result.ok?'PUNTO USA':'PUNTO MESSICO'):(accepted?'IN CORSO':'RESPINTA');
+  let h='<article class="historyMission '+side+'"><div class="historyTitle"><h3>Missione '+m+'</h3><span class="historyBadge '+side+'">'+status+'</span></div>';
+  if(accepted)h+=captain(accepted)+team(accepted.team);
+  if(result)h+='<div class="historyOutcome"><b>'+result.count+' / '+result.threshold+'</b><span>sabotaggi · '+result.size+' in squadra</span></div>';
+  else if(accepted)h+='<p class="historyCaptain">Squadra approvata · esito non ancora rivelato</p>';
+  if(rejected.length)h+='<details class="historyRejects" '+(!accepted?'open':'')+'><summary>'+rejected.length+' '+(rejected.length===1?'proposta respinta':'proposte respinte')+'</summary>'+rejected.map(v=>'<div class="historyProposal">'+captain(v)+team(v.team)+'</div>').join('')+'</details>';
+  return h+'</article>';
+ }).join('');
+ d.innerHTML='<div class="historyHead"><h2>Cronologia</h2>'+btn('close','Chiudi')+'</div><div class="historyBody"><div class="historyScore"><span class="hsUS">♥ USA '+us+'</span><span class="hsMX">♠ Messico '+mx+'</span></div>'+(cards||'<p class="emptyHistory">Nessuna missione o proposta ancora registrata.</p>')+'</div>';
+ d.showModal();const body=d.querySelector('.historyBody');if(body)body.scrollTop=0;
+}
 function fitScreen(){
  const v=$('view'),main=v.parentElement;
  v.style.zoom='';
@@ -253,7 +302,8 @@ function finale(mx){
 }
 function render(){
  sync();save();let p=review?'review':g.phase,h='',l=g.log||[],i=l.length,a=l.filter(e=>e.ok).length,b=i-a,goal=g.short?3:4,[n,k]=plan()[i]||[],t=g.team||[],spy=j=>g.spies.includes(j);
- $('nav').innerHTML=(p==='home'?'':btn('exit','Esci','tiny'))+' '+btn('help','Regole','tiny');
+ const publicPhase=['team','vote','count','reveal','result','end'].includes(p);
+ $('nav').innerHTML=(p==='home'?'':btn('exit','Esci','tiny'))+(publicPhase?btn('history','Cronologia','tiny historyNav'):'')+btn('help','Regole','tiny');
  if(p==='home'){
  h=lobby();
  }else if(p==='prepare')h=tag('Carte · Ruoli')+'<h2>Preparate il mazzo</h2><p>Mescolate '+U+' rosse (americani) e '+M+' nere (messicani). Distribuite una carta coperta a testa e guardatela in segreto.</p><div class="box">Tutti chiudono gli occhi. Solo i messicani li aprono per riconoscersi, poi li richiudono. Ora tutti possono guardare.</div>'+go('ready','Ruoli assegnati');
@@ -267,7 +317,7 @@ function render(){
  h+='<div class="brief"><div class="row">'+tag('Missione '+(i+1)+' / '+plan().length)+threshold(k)+'</div><h2>★ Capitano · '+name(g.cap)+'</h2>'+
  '<div class="row"><b>Scegli la squadra</b><strong>'+t.length+' / '+n+'</strong></div></div>'+
  '<div class="seats" style="--cols:'+(N<=8?2:3)+'">'+ids.map(j=>btn('pick'+j,'<span>'+(j===g.cap?'★ ':'')+name(j)+'</span>',t.includes(j)?'on':'',t.length===n&&!t.includes(j))).join('')+'</div>'+
- '<div class="actions">'+go('propose','Proponi squadra &nbsp; →',t.length!==n)+'<div class="row">'+(i===0&&!g.reject?btn('capt','Cambia capitano'):btn('history','Registro'))+(!g.cards?btn('review','Rivedi ruolo'):'')+'</div></div>';
+ '<div class="actions">'+go('propose','Proponi squadra &nbsp; →',t.length!==n)+'<div class="row">'+(i===0&&!g.reject?btn('capt','Cambia capitano'):'')+(!g.cards?btn('review','Rivedi ruolo'):'')+'</div></div>';
  }
  else h+='<div class="box">'+tag('Squadra')+'<h3>'+list(t)+'</h3></div>';
  if(p==='vote')h+='<h2>Alzate i pollici</h2><p>Votate tutti insieme. Con al massimo '+(Q-1)+' sì la proposta è respinta. Al quinto rifiuto consecutivo vincono i messicani.</p>'+go('yes','Approvata · '+Q+'–'+N+' sì')+btn('no','Respinta · 0–'+(Q-1)+' sì','gap')+btn('edit','Modifica squadra','gap');
@@ -277,7 +327,7 @@ function render(){
  if(p==='reveal')h+='<h2>Scelte raccolte</h2><p>Rimetti il telefono al centro del tavolo.</p>'+go('record','Rivela il risultato');
  if(p==='result'){let e=l[i-1];h+=outcome(e,i)+go('next',Math.max(a,b)>=goal?'Mostra vincitori':'Missione '+(i+1)+' →')}
  if(p==='end')h+=finale(a<goal)+go('start','Rivincita con gli stessi nomi')+btn('reset','Nuova configurazione','gap');
- if(p!=='team'&&p!=='reveal'&&g.votes.length)h+=btn('history','Registro','history');
+
 
  }
  const view=$('view'),prev=view.dataset.phase;

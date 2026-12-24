@@ -50,4 +50,24 @@ for(const n of [13,14,15]){
  const h=harness(storage({'mesa-prefs':JSON.stringify({num:n,cards:true})}));h.click('start');h.click('ready');for(let i=0;i<5;i++){for(let j=0;j<expected[n][0][0];j++)h.click('pick'+j);h.click('propose');h.click('no')}
  h.eq(h.v('[g.phase,g.reject]'),['end',5]);assert(h.elements.view.innerHTML.includes('Vincono i messicani'));tests++;
 }
-console.log('PASS '+tests+' assertions: legacy plans, 13–15 full phone/card games, both winners, 5 rejects, migration, names, resume and rematch.');
+
+/* Public history: group proposals by mission, keep secret choices hidden until reveal. */
+for(const cards of [true,false]){
+ const h=harness(storage({'mesa-prefs':JSON.stringify({num:15,cards,names:['<A>', 'B']})}));
+ function has(s){assert(h.elements.modal.innerHTML.includes(s),s);tests++}
+ function lacks(s){assert(!h.elements.modal.innerHTML.includes(s),s);tests++}
+ function publicHistory(){assert(h.elements.nav.innerHTML.includes('data-a="history"'));tests++}
+ function hiddenHistory(){assert(!h.elements.nav.innerHTML.includes('data-a="history"'));tests++}
+ hiddenHistory();h.click('start');hiddenHistory();
+ if(cards)h.click('ready');else for(let j=0;j<15;j++){hiddenHistory();h.click('show');hiddenHistory();h.click('hide')}
+ publicHistory();h.click('history');has('Nessuna missione o proposta');h.click('close');
+ for(let j=0;j<4;j++)h.click('pick'+j);h.click('propose');h.click('no');
+ h.click('history');has('1 proposta respinta');has('&lt;A&gt;');lacks('<A>');h.click('close');
+ for(let j=0;j<4;j++)h.click('pick'+j);h.click('propose');h.click('yes');
+ if(cards){publicHistory();h.click('num2');h.click('history');has('IN CORSO');has('esito non ancora rivelato');lacks('PUNTO MESSICO');lacks('2 / 2');h.click('close');h.click('record')}
+ else{for(const j of [0,1,2,3]){hiddenHistory();h.click('show');hiddenHistory();h.click('send')}publicHistory();h.click('history');has('IN CORSO');lacks('PUNTO USA');h.click('close');h.click('record')}
+ publicHistory();h.click('history');has(cards?'PUNTO MESSICO':'PUNTO USA');has(cards?'2 / 2':'0 / 2');has('1 proposta respinta');has('Missione 1');h.click('close');h.click('next');
+ for(let j=0;j<5;j++)h.click('pick'+j);h.click('propose');h.click('no');
+ h.click('history');has('Missione 2');assert(h.elements.modal.innerHTML.indexOf('Missione 2')<h.elements.modal.innerHTML.indexOf('Missione 1'));tests++;h.click('close');
+}
+console.log('PASS '+tests+' assertions: legacy plans, 13–15 full phone/card games, both winners, 5 rejects, migration, names, resume, rematch and public history privacy.');
